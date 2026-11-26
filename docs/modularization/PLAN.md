@@ -51,7 +51,7 @@ installed. Physically removing the package also works (auto-discovery simply
 finds no provider). Reason: CI runs `composer install` from one lock; removing a
 path package would need `composer update` (network, second lock). The
 "without module" composition is therefore tested in-process by flipping the env
-and rebooting the application (see `tests/Feature/Modules/*`).
+and booting the application with it (`Tests\Support\Compositions\ComposedTestCase`; tests in `packages/diseases/tests/WithoutDiseasesCompositionTest.php`).
 
 ## Open decisions — resolved
 
@@ -145,19 +145,72 @@ Diseases surface still owned by core code (to be handled in 0a/0b):
 
 ## PROGRESS
 
+Commits are on `abnosdecor/h-dashboard` branch `abnos`.
+
 | Step | Status | Commit |
 |---|---|---|
-| Plan + decisions + drift check | done | (this commit) |
-| 0a.1 core skeleton + ModuleRegistry | todo | |
-| 0a.2 path repos, phpstan/phpunit paths | todo | |
-| 0a.3 TableRegistry composition | todo | |
-| 0a.4 config/modules.php gate | todo | |
-| 0a.5 diseases skeleton | todo | |
-| 0a.6 without-diseases registry tests | todo | |
+| Plan + decisions + drift check | done | `b1271368` |
+| 0a.1 core skeleton + `ModuleRegistry` / `ModuleManifest` / `ModuleServiceProvider` | done | `9d820b4e` |
+| 0a.2 path repo `packages/*` (symlink, `reference: none`), lock, phpstan + phpunit include packages | done | `9d820b4e` (+ diseases path in `ee5d110f`) |
+| 0a.3 `TableRegistry` composes `tables()` from the registry (sorted union = old const, pinned by test) | done | `9d820b4e` |
+| 0a.4 `config/modules.php` gate (`HD_MODULE_DISEASES`) | done | `9d820b4e` |
+| 0a.5 diseases skeleton: 4 backup tables, `manage_diseases`, `DiseaseSeeder` registered from the package; `PermissionSeeder`/`DatabaseSeeder` read the registry | done | `ee5d110f` |
+| 0a.6 without-diseases tests (`Tests\Support\Compositions\WithoutDiseasesTestCase`, env set before app boot) | done | `ee5d110f` |
+| D9 Livewire spike: `loadModuleViewsFrom()`; `⚡name` + self-named SFC + `@include` partials resolve from a package path | done — **no STOP** | `eec3b405` |
+| 0b prep: static guard tests scan `packages/*/src` + `packages/*/resources/views` via `Tests\Support\SourceRoots` | done | `98393fef` |
 | 0b.7–11 diseases move | todo | |
 | Phase 1 / 2 / 3 | todo | |
 
-Baseline suite at `f5b0a12` (this environment, PHP 8.4.28): _pending_.
+Verification (this environment, PHP 8.4.28, PostgreSQL 17 + PostGIS 3, serial `composer test`):
+- Baseline `f5b0a12` (2026-11-26): `Tests: 1 skipped, 4219 passed (16444 assertions)`, exit 0.
+- `98393fef` (code tip, run in a git worktree): `Tests: 1 failed, 1 skipped, 4240 passed (16481 assertions)` — the one
+  failure is `AppKeyGuardWiringTest::test_the_real_repository_index_fails_the_guard_when_a_key_is_staged`, which needs
+  `.git/index` to be a file (a worktree has a `.git` *file*); re-run green in the main checkout (6/6), as is `--testsuite=Packages` (22/22). +22 tests = 8 core
+  registry + 4 with-diseases + 5 without-diseases + 3 Livewire spike + 2 SourceRoots.
+- `composer phpstan`: `[OK] No errors`, baseline file untouched (0 new entries).
+- `migrate:fresh --seed` green in both compositions (default; `HD_MODULE_DISEASES=false` → 0 diseases, no `manage_diseases`).
+- E2E/Playwright + CSP jobs **not run** here (no browser stack) — CI is the authority.
 
-## Next up
-1. Finish Phase 0a steps 1–6.
+## Next up (Phase 0b — the physical diseases move)
+
+Do these as separate commits, each with the targeted tests + full suite green:
+
+1. **Views:** `git mv resources/views/livewire/disease` → `packages/diseases/resources/views/livewire/disease`
+   and `resources/views/components/help/content/disease.blade.php` → `packages/diseases/resources/views/components/help/content/`.
+   Call `$this->loadModuleViewsFrom(__DIR__.'/../resources/views')` in `DiseasesServiceProvider::bootModule()`.
+   Then fix tests that hard-code those paths: `HelpSystemTest` (help content via `resource_path`,
+   bidirectional section↔file check `:293-310`, `@include` follower `:95-120`), `CoverageReportComponentTableTest`
+   (`filesUnder('resources/views/livewire')` — decide: list package components too), `IconButtonAccessibleNameTest::relative()`
+   (strip base path for package files), `GeocodingFetchMigrationTest` (`resource_path()` walk → add package `resources/`).
+2. **Routes:** move the two `manage_diseases` web groups (`routes/web.php:116-132`) to
+   `packages/diseases/routes/web.php` and the three `/api/gis/disease*` routes (`routes/api.php:290-294`) to
+   `packages/diseases/routes/api.php`; register both from `bootModule()` inside the **same** middleware stacks
+   (`web` + auth + `unit_context` outer group; `api` + `auth:sanctum` + `ability:gis:read` + `role_or_permission:map|bw`).
+   Read `bootstrap/app.php` / the route provider first to copy the outer group exactly. Update
+   `HelpSystemTest` (parses `routes/web.php` line by line) and `SidebarPermissionsTest::LINKS` handling.
+3. **Sidebar:** wrap `layouts/app.blade.php:282-289` in a registry check (`app(ModuleRegistry::class)->has('diseases')`)
+   — or add a menu-contribution slot; also remove `manage_diseases` from the `/search` link only if search stops covering diseases (it does not today — keep).
+   Map dashboard disease layer toggle (`map/map-dashboard.blade.php:213-260`): render only when diseases is registered.
+4. **PHP code:** move `app/Models/{Disease,DiseaseCase,DiseaseFieldDef,Patient}.php`, `app/Services/Disease/*`,
+   `app/Services/PatientService.php`, `app/Traits/BuildsDiseaseCaseForm.php`, `app/Http/Requests/{DiseaseMapRequest,DiseasePeriodRequest}.php`,
+   `app/Http/Controllers/Api/DiseaseMapController.php` to `packages/diseases/src/...` with `HDashboard\Diseases\` namespaces;
+   models override `newFactory()`; move factories (`Disease`, `DiseaseCase`, `Patient`) + `DiseaseSeeder` to
+   `packages/diseases/database/{factories,seeders}`; update every `use` in views/tests. `OptionCatalog::diseases()` moves
+   into the package (it is only called by disease views). Keep `App\Rules\AccessibleUnit`/`IranianNationalCode` in core (generic).
+5. **Core guards (D12):** `UnitDeletionService` counts `disease_cases` only when the module is registered (0 otherwise);
+   `units/index.blade.php:518` (`disease_maps` bump) + `:647` label — harmless strings, guard the bump;
+   disease cache-invalidation block in `AppServiceProvider::boot()` (`:238-266`) moves to `DiseasesServiceProvider::bootModule()`
+   (it also listens on core `UnitPopulation`/`Region`/`Boundary` — keep those listeners in the package; `$unitNamespaces`
+   keeps `disease_maps` only when registered). `PruneStaleCache::NAMESPACES`: keep (pruning an unused namespace is a no-op).
+6. **Migrations:** `git mv` the 5 disease migrations to `packages/diseases/database/migrations`, `loadMigrationsFrom()` in
+   `bootModule()`. Check `MigrationRollbackGuardsTest`, `FoldedColumnsTest` and other migration-scanning tests for
+   `database_path('migrations')` and extend them via a `SourceRoots::migrationRoots()` helper. Add the D8 uniqueness test.
+7. **Tests:** `git mv` the 13 `tests/Feature/Disease*Test.php` + `PatientRegistryServiceTest`, `PatientSearchTest` to
+   `packages/diseases/tests/` (keep `uses(...)` lines). Extend `WithoutDiseasesCompositionTest`: `/disease*` 404,
+   `/api/gis/disease*` 404, no sidebar section, no map toggle, full backup → restore round trip over 28 tables
+   (tables physically absent now), `schedule:list` has no diseases entry, `migrate:fresh --seed` in both compositions.
+8. Update `AGENTS.md`/`docs/agents/*` pointers (diseases now under `packages/diseases`), `references/` if they cite moved paths.
+9. Open questions to watch: `activity_logs.subject_type` FQCN change (accepted, D7) — grep tests asserting `'App\Models\Patient'` strings.
+
+STOP watch for 0b: if moving routes requires changing the outer middleware group definition in core (rather than
+re-using it), stop and record the options here.
