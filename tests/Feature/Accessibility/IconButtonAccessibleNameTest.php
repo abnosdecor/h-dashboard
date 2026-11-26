@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Accessibility;
 
+use Tests\Support\SourceRoots;
 use Tests\TestCase;
 
 /**
@@ -309,13 +310,14 @@ class IconButtonAccessibleNameTest extends TestCase
     {
         $files = glob(resource_path('views').'/**/*.blade.php') ?: [];
 
-        // glob تک‌سطحی است؛ عمق‌های تودرتو را هم بیاور
-        $directory = new \RecursiveDirectoryIterator(resource_path('views'));
-        $iterator = new \RecursiveIteratorIterator($directory);
+        // glob تک‌سطحی است؛ عمق‌های تودرتو را هم بیاور — و نماهای پکیج‌ها (#1693)
+        foreach (SourceRoots::viewRoots() as $root) {
+            $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root));
 
-        foreach ($iterator as $file) {
-            if ($file->isFile() && str_ends_with($file->getFilename(), '.blade.php')) {
-                $files[] = $file->getPathname();
+            foreach ($iterator as $file) {
+                if ($file->isFile() && str_ends_with($file->getFilename(), '.blade.php')) {
+                    $files[] = $file->getPathname();
+                }
             }
         }
 

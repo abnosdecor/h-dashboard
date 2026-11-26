@@ -1,6 +1,6 @@
 <?php
 
-use Illuminate\Support\Facades\File;
+use Tests\Support\SourceRoots;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -30,7 +30,7 @@ test('no blade view packs two statements into one wire:click', function () {
     /** @var array<int, string> $offenders */
     $offenders = [];
 
-    foreach (File::allFiles(resource_path('views')) as $file) {
+    foreach (SourceRoots::allFiles(SourceRoots::viewRoots()) as $file) {
         if (! str_ends_with($file->getFilename(), '.blade.php')) {
             continue;
         }

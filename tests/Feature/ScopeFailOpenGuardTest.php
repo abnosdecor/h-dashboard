@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Illuminate\Support\Facades\File;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\SourceRoots;
 use Tests\TestCase;
 
 /**
@@ -249,7 +250,7 @@ final class ScopeFailOpenGuardTest extends TestCase
     {
         $paths = [];
 
-        foreach ([base_path('app'), resource_path('views/livewire')] as $root) {
+        foreach ([...SourceRoots::phpRoots(), ...SourceRoots::livewireRoots()] as $root) {
             foreach (File::allFiles($root) as $file) {
                 if ($file->getExtension() !== 'php') {
                     continue;

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use Illuminate\Support\Facades\File;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\SourceRoots;
 use Tests\TestCase;
 
 /**
@@ -149,7 +150,7 @@ final class NoPublicDiskStorageTest extends TestCase
     {
         $paths = [];
 
-        foreach ([base_path('app'), resource_path('views')] as $root) {
+        foreach ([...SourceRoots::phpRoots(), ...SourceRoots::viewRoots()] as $root) {
             foreach (File::allFiles($root) as $file) {
                 $paths[] = $this->relativePath($file->getPathname());
             }

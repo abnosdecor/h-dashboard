@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use Livewire\Livewire;
 use Tests\Support\Concerns\InteractsWithTestSetup;
+use Tests\Support\SourceRoots;
 use Tests\TestCase;
 
 covers(AppBrand::class);
@@ -356,7 +357,7 @@ it('points every help button at a registered section', function () {
     $registered = config('help.sections');
     $unknown = [];
 
-    foreach (File::allFiles(resource_path('views')) as $file) {
+    foreach (SourceRoots::allFiles(SourceRoots::viewRoots()) as $file) {
         if (! str_ends_with($file->getFilename(), '.blade.php')) {
             continue;
         }

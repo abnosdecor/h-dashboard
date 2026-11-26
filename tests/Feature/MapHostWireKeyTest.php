@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Support\Facades\File;
+use Tests\Support\SourceRoots;
 use Tests\TestCase;
 
 /**
@@ -102,7 +103,7 @@ class MapHostWireKeyTest extends TestCase
     {
         $hosts = [];
 
-        foreach (File::allFiles(resource_path('views')) as $file) {
+        foreach (SourceRoots::allFiles(SourceRoots::viewRoots()) as $file) {
             // Blade comments are stripped first: a documented example is not a
             // rendered host, the same rule PageScriptSplittingTest applies to
             // commented-out <script src> tags.

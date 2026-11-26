@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Testing\TestResponse;
 use Livewire\Livewire;
 use Tests\Support\Concerns\InteractsWithTestSetup;
+use Tests\Support\SourceRoots;
 use Tests\TestCase;
 
 /**
@@ -356,7 +357,7 @@ class PageScriptSplittingTest extends TestCase
     {
         $offenders = [];
 
-        foreach (File::allFiles(resource_path('views')) as $file) {
+        foreach (SourceRoots::allFiles(SourceRoots::viewRoots()) as $file) {
             if (in_array($this->relativePath($file->getPathname()), self::THIRD_PARTY_VIEWS, true)) {
                 continue;
             }

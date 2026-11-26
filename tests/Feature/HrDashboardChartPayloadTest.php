@@ -7,6 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Livewire\Livewire;
 use Tests\Support\Concerns\InteractsWithTestSetup;
+use Tests\Support\SourceRoots;
 use Tests\TestCase;
 
 /**
@@ -78,7 +79,7 @@ class HrDashboardChartPayloadTest extends TestCase
      */
     public function test_no_single_file_component_puts_blade_syntax_inside_a_column_zero_style_tag(): void
     {
-        $offenders = collect(File::allFiles(resource_path('views/livewire')))
+        $offenders = collect(SourceRoots::allFiles(SourceRoots::livewireRoots()))
             ->filter(fn ($f) => str_ends_with($f->getFilename(), '.blade.php')
                 && str_contains(file_get_contents($f->getPathname()), 'return new class'))
             ->filter(function ($f) {

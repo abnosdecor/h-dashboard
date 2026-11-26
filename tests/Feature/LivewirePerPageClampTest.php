@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\File;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\Concerns\InteractsWithTestSetup;
+use Tests\Support\SourceRoots;
 use Tests\TestCase;
 
 /**
@@ -196,7 +197,7 @@ final class LivewirePerPageClampTest extends TestCase
     {
         $paths = [];
 
-        foreach (File::allFiles(base_path('resources/views/livewire')) as $file) {
+        foreach (SourceRoots::allFiles(SourceRoots::livewireRoots()) as $file) {
             if ($file->getExtension() !== 'php') {
                 continue;
             }
