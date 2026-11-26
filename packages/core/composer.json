@@ -1,0 +1,23 @@
+{
+    "name": "h-dashboard/core",
+    "description": "h-dashboard core: the module registry every optional h-dashboard package registers with (issue #1693).",
+    "type": "library",
+    "version": "0.1.0",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.4.1",
+        "laravel/framework": "^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "HDashboard\\Core\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "HDashboard\\Core\\CoreServiceProvider"
+            ]
+        }
+    }
+}

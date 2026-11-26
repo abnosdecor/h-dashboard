@@ -8,6 +8,16 @@
         "framework"
     ],
     "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "packages/*",
+            "options": {
+                "symlink": true,
+                "reference": "none"
+            }
+        }
+    ],
     "require": {
         "php": "^8.4.1",
         "ext-zip": "*",
@@ -18,7 +28,8 @@
         "morilog/jalali": "^3.5",
         "robsontenorio/mary": "^2.8.1",
         "sentry/sentry-laravel": "^4.27",
-        "spatie/laravel-permission": "^8.0"
+        "spatie/laravel-permission": "^8.0",
+        "h-dashboard/core": "0.1.*"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

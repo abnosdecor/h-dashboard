@@ -10,6 +10,7 @@ parameters:
         - database
         - routes
         - resources/views/livewire
+        - packages/core/src
     excludePaths:
         - vendor
         - node_modules (?)

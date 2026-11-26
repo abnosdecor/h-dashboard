@@ -2,6 +2,7 @@
 
 namespace App\Support\Backup;
 
+use HDashboard\Core\Modules\ModuleRegistry;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -10,7 +11,9 @@ use RuntimeException;
  *
  * Two facts live here:
  *
- * 1. WHICH tables are in scope — exactly the 32 business tables. System
+ * 1. WHICH tables are in scope — the business tables of the modules this
+ *    deployment is composed of (issue #1693): each module registers its own
+ *    tables with {@see ModuleRegistry}; a full install has 32. System
  *    tables (`cache`, `sessions`, `jobs`, …), the Spatie permission tables
  *    and the PostGIS ledger are NOT in it. The issue body's list of 33 tables
  *    is wrong: `hardware_histories` is dropped by the migrate-to-audits
@@ -26,44 +29,10 @@ use RuntimeException;
 class TableRegistry
 {
     /**
-     * The 32 business tables, in a stable declaration order.
-     *
-     * @var list<string>
+     * The installed modules — each one contributes the business tables it
+     * owns (issue #1693). Resolved lazily so `new TableRegistry` keeps working.
      */
-    public const TABLES = [
-        'activity_log_archives',
-        'activity_logs',
-        'attachments',
-        'boundaries',
-        'daily_reports',
-        'disease_cases',
-        'disease_field_defs',
-        'diseases',
-        'estekhdams',
-        'hardware_audits',
-        'hardwares',
-        'maintenance_schedules',
-        'notifications',
-        'patients',
-        'persons',
-        'radifs',
-        'regions',
-        'semats',
-        'tahsils',
-        'task_activities',
-        'ticket_comment_reactions',
-        'ticket_comments',
-        'tickets',
-        'todos',
-        'unit_populations',
-        'unit_type_relationships',
-        'unit_types',
-        'units',
-        'user_units',
-        'users',
-        'zabbix_devices',
-        'zabbix_sync_logs',
-    ];
+    private ?ModuleRegistry $modules;
 
     /**
      * Every FK edge of the current schema, cached per instance.
@@ -91,6 +60,11 @@ class TableRegistry
      */
     private array $columns = [];
 
+    public function __construct(?ModuleRegistry $modules = null)
+    {
+        $this->modules = $modules;
+    }
+
     /**
      * The tables a backup may contain.
      *
@@ -98,7 +72,9 @@ class TableRegistry
      */
     public function tables(): array
     {
-        return self::TABLES;
+        $this->modules ??= app(ModuleRegistry::class);
+
+        return $this->modules->backupTables();
     }
 
     /**
@@ -106,7 +82,7 @@ class TableRegistry
      */
     public function isRegistered(string $table): bool
     {
-        return in_array($table, self::TABLES, true);
+        return in_array($table, $this->tables(), true);
     }
 
     /**
@@ -174,7 +150,7 @@ class TableRegistry
             return $this->topologicalOrder;
         }
 
-        $tables = self::TABLES;
+        $tables = $this->tables();
         $position = array_flip($tables);
 
         /** @var array<string, list<string>> $children parent => children */

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2de0f62d431ff3199ba611939d454e2b",
+    "content-hash": "cda3859c9473e5a0ffcc48574a5bde00",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -1431,6 +1431,39 @@
                 }
             ],
             "time": "2026-08-24T17:13:02+00:00"
+        },
+        {
+            "name": "h-dashboard/core",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/core"
+            },
+            "require": {
+                "laravel/framework": "^13.0",
+                "php": "^8.4.1"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "HDashboard\\Core\\CoreServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "HDashboard\\Core\\": "src/"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "h-dashboard core: the module registry every optional h-dashboard package registers with (issue #1693).",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "jean85/pretty-package-versions",

@@ -15,6 +15,10 @@
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
         </testsuite>
+        <!-- Issue #1693: every module package carries its own tests. -->
+        <testsuite name="Packages">
+            <directory>packages/*/tests</directory>
+        </testsuite>
     </testsuites>
     <!-- No <coverage> block: PHPUnit 12 treats a configured report as a
          coverage request on every run and silently aborts (exit 1, zero tests)
@@ -22,6 +26,7 @@
     <source>
         <include>
             <directory suffix=".php">app</directory>
+            <directory suffix=".php">packages/*/src</directory>
         </include>
     </source>
     <php>

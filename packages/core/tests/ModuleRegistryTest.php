@@ -1,0 +1,63 @@
+<?php
+
+use App\Providers\AppServiceProvider;
+use App\Support\Backup\TableRegistry;
+use HDashboard\Core\Modules\ModuleManifest;
+use HDashboard\Core\Modules\ModuleRegistry;
+use Tests\TestCase;
+
+uses(TestCase::class);
+
+/*
+ * Issue #1693, Phase 0a: the module registry every package registers with.
+ */
+
+test('the registry is a container singleton', function () {
+    expect(app(ModuleRegistry::class))->toBe(app(ModuleRegistry::class));
+});
+
+test('the root app registers itself as a module', function () {
+    expect(app(ModuleRegistry::class)->has('app'))->toBeTrue();
+});
+
+test('backup tables are the sorted union of every module', function () {
+    $registry = new ModuleRegistry;
+    $registry->register(new ModuleManifest('b_mod', backupTables: ['zeta', 'alpha']));
+    $registry->register(new ModuleManifest('a_mod', backupTables: ['mid']));
+
+    expect($registry->backupTables())->toBe(['alpha', 'mid', 'zeta'])
+        ->and($registry->names())->toBe(['b_mod', 'a_mod']);
+});
+
+test('a module cannot be registered twice', function () {
+    $registry = new ModuleRegistry;
+    $registry->register(new ModuleManifest('twice'));
+
+    expect(fn () => $registry->register(new ModuleManifest('twice')))->toThrow(LogicException::class);
+});
+
+test('two modules cannot claim the same backup table', function () {
+    $registry = new ModuleRegistry;
+    $registry->register(new ModuleManifest('first', backupTables: ['shared']));
+
+    expect(fn () => $registry->register(new ModuleManifest('second', backupTables: ['shared'])))
+        ->toThrow(LogicException::class, 'shared');
+});
+
+test('permissions are merged across modules', function () {
+    $registry = new ModuleRegistry;
+    $registry->register(new ModuleManifest('one', permissions: ['p1' => 'L1']));
+    $registry->register(new ModuleManifest('two', permissions: ['p2' => 'L2']));
+
+    expect($registry->permissions())->toBe(['p1' => 'L1', 'p2' => 'L2']);
+});
+
+test('a module name is a lowercase config key', function () {
+    expect(fn () => new ModuleManifest('Bad-Name'))->toThrow(InvalidArgumentException::class);
+});
+
+test('the full composition backs up the same 32 tables as before the split', function () {
+    expect(app(TableRegistry::class)->tables())
+        ->toHaveCount(32)
+        ->toEqualCanonicalizing(AppServiceProvider::APP_BACKUP_TABLES);
+});

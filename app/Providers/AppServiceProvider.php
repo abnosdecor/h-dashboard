@@ -31,6 +31,8 @@ use App\View\Components\CspMain;
 use App\View\Components\CspMenuSub;
 use App\View\Components\CspModal;
 use App\View\Components\CspTable;
+use HDashboard\Core\Modules\ModuleManifest;
+use HDashboard\Core\Modules\ModuleRegistry;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Routing\Router;
@@ -43,8 +45,59 @@ use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
+    /**
+     * Business tables still owned by the root app — the domains that have not
+     * been extracted into a package yet (issue #1693, docs/modularization/PLAN.md).
+     * Each extraction phase moves its tables out of this list and into its
+     * package's {@see ModuleManifest}.
+     *
+     * @var list<string>
+     */
+    public const APP_BACKUP_TABLES = [
+        'activity_log_archives',
+        'activity_logs',
+        'attachments',
+        'boundaries',
+        'daily_reports',
+        'disease_cases',
+        'disease_field_defs',
+        'diseases',
+        'estekhdams',
+        'hardware_audits',
+        'hardwares',
+        'maintenance_schedules',
+        'notifications',
+        'patients',
+        'persons',
+        'radifs',
+        'regions',
+        'semats',
+        'tahsils',
+        'task_activities',
+        'ticket_comment_reactions',
+        'ticket_comments',
+        'tickets',
+        'todos',
+        'unit_populations',
+        'unit_type_relationships',
+        'unit_types',
+        'units',
+        'user_units',
+        'users',
+        'zabbix_devices',
+        'zabbix_sync_logs',
+    ];
+
     public function register(): void
     {
+        // Issue #1693: the root app is itself a module of the composition
+        // until every domain has moved into its package.
+        ModuleRegistry::bindInto($this->app);
+        $this->app->make(ModuleRegistry::class)->register(new ModuleManifest(
+            name: 'app',
+            backupTables: self::APP_BACKUP_TABLES,
+        ));
+
         $this->app->singleton(
             CacheInvalidationServiceInterface::class,
             CacheInvalidationService::class
