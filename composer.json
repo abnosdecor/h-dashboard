@@ -29,7 +29,8 @@
         "robsontenorio/mary": "^2.8.1",
         "sentry/sentry-laravel": "^4.27",
         "spatie/laravel-permission": "^8.0",
-        "h-dashboard/core": "0.1.*"
+        "h-dashboard/core": "0.1.*",
+        "h-dashboard/diseases": "0.1.*"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

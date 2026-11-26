@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use HDashboard\Core\Modules\ModuleRegistry;
 use Illuminate\Database\Seeder;
 // use Illuminate\Database\\Console\Seeds\WithoutModelEvents;
 use Illuminate\Support\Facades\DB;
@@ -34,7 +35,9 @@ class DatabaseSeeder extends Seeder
             UnitTypeRelationshipSeeder::class,
             UnitSeeder::class,
             PersonsTableSeeder::class,
-            DiseaseSeeder::class,
+            // Issue #1693: reference data of the optional modules this
+            // deployment is composed of (diseases: DiseaseSeeder).
+            ...app(ModuleRegistry::class)->seeders(),
         ]);
 
         // Demo login accounts (#1036). Deliberately detached from the batch

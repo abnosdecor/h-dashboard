@@ -3,6 +3,7 @@
 namespace HDashboard\Core\Modules;
 
 use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Database\Seeder;
 use LogicException;
 
 /**
@@ -110,5 +111,23 @@ class ModuleRegistry
         }
 
         return $permissions;
+    }
+
+    /**
+     * Every registered module's reference-data seeders, in registration order.
+     *
+     * @return list<class-string<Seeder>>
+     */
+    public function seeders(): array
+    {
+        $seeders = [];
+
+        foreach ($this->modules as $manifest) {
+            foreach ($manifest->seeders as $seeder) {
+                $seeders[] = $seeder;
+            }
+        }
+
+        return $seeders;
     }
 }

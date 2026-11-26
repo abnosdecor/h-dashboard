@@ -1,0 +1,23 @@
+{
+    "name": "h-dashboard/diseases",
+    "description": "h-dashboard diseases module: disease registry, patients, disease cases and the disease map layer (issue #1693 pilot).",
+    "type": "library",
+    "version": "0.1.0",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.4.1",
+        "h-dashboard/core": "0.1.*"
+    },
+    "autoload": {
+        "psr-4": {
+            "HDashboard\\Diseases\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "HDashboard\\Diseases\\DiseasesServiceProvider"
+            ]
+        }
+    }
+}

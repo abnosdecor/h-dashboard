@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use HDashboard\Core\Modules\ModuleRegistry;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -39,8 +40,13 @@ class PermissionSeeder extends Seeder
         Permission::firstOrCreate(['name' => 'view_hr_dashboard', 'label' => 'مشاهده داشبورد منابع انسانی']);
         Permission::firstOrCreate(['name' => 'manage_personnel', 'label' => 'مدیریت پرسنل']);
         Permission::firstOrCreate(['name' => 'manage_org_chart', 'label' => 'مدیریت چارت سازمانی']);
-        // سامانه ثبت بیماری (Discussion #1160، تصمیم ۱۷)
-        Permission::query()->firstOrCreate(['name' => 'manage_diseases', 'label' => 'مدیریت بیماری‌ها و فیلدها']);
+        // Issue #1693: permissions owned by an optional module (e.g.
+        // `manage_diseases`) are seeded only when that module is part of this
+        // deployment — each package registers them with the ModuleRegistry.
+        $modulePermissions = app(ModuleRegistry::class)->permissions();
+        foreach ($modulePermissions as $name => $label) {
+            Permission::query()->firstOrCreate(['name' => $name, 'label' => $label]);
+        }
         // The admin ROLE — tests (TicketApiTest, TicketCommentPolicyTest, ...)
         // each had to firstOrCreate it; centralizing here keeps that convention
         // in one place. RoleSeeder re-syncs every permission onto this role;
@@ -60,9 +66,12 @@ class PermissionSeeder extends Seeder
         // تک‌کلاسه‌ی PermissionSeeder ادمین را از گزارش‌ها می‌اندازد
         // (RoleSeeder همگام‌سازی کامل را انجام می‌دهد).
         $adminRole->givePermissionTo('manage_personnel');
-        // صفحهٔ مدیریت بیماری‌ها (Issue #1242) — یک اجرای تک‌کلاسهٔ این سیدر
-        // باید ادمین را مجاز نگه دارد؛ RoleSeeder همگام‌سازی کامل را انجام می‌دهد.
-        $adminRole->givePermissionTo('manage_diseases');
+        // صفحهٔ مدیریت بیماری‌ها (Issue #1242) و هر مجوز ماژولی دیگر — یک اجرای
+        // تک‌کلاسهٔ این سیدر باید ادمین را مجاز نگه دارد؛ RoleSeeder همگام‌سازی
+        // کامل را انجام می‌دهد.
+        foreach (array_keys($modulePermissions) as $name) {
+            $adminRole->givePermissionTo($name);
+        }
         // update cache to know about the newly created permissions (required if using WithoutModelEvents in seeders)
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 

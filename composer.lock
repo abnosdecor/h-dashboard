@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "cda3859c9473e5a0ffcc48574a5bde00",
+    "content-hash": "2d4723832d501b55ae43d4aef55a9261",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -1460,6 +1460,39 @@
                 "proprietary"
             ],
             "description": "h-dashboard core: the module registry every optional h-dashboard package registers with (issue #1693).",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "h-dashboard/diseases",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/diseases"
+            },
+            "require": {
+                "h-dashboard/core": "0.1.*",
+                "php": "^8.4.1"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "HDashboard\\Diseases\\DiseasesServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "HDashboard\\Diseases\\": "src/"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "h-dashboard diseases module: disease registry, patients, disease cases and the disease map layer (issue #1693 pilot).",
             "transport-options": {
                 "symlink": true,
                 "relative": true

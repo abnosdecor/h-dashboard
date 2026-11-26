@@ -1,6 +1,5 @@
 <?php
 
-use App\Providers\AppServiceProvider;
 use App\Support\Backup\TableRegistry;
 use HDashboard\Core\Modules\ModuleManifest;
 use HDashboard\Core\Modules\ModuleRegistry;
@@ -57,7 +56,39 @@ test('a module name is a lowercase config key', function () {
 });
 
 test('the full composition backs up the same 32 tables as before the split', function () {
-    expect(app(TableRegistry::class)->tables())
-        ->toHaveCount(32)
-        ->toEqualCanonicalizing(AppServiceProvider::APP_BACKUP_TABLES);
+    // The pre-#1693 `TableRegistry::TABLES` const, verbatim.
+    expect(app(TableRegistry::class)->tables())->toBe([
+        'activity_log_archives',
+        'activity_logs',
+        'attachments',
+        'boundaries',
+        'daily_reports',
+        'disease_cases',
+        'disease_field_defs',
+        'diseases',
+        'estekhdams',
+        'hardware_audits',
+        'hardwares',
+        'maintenance_schedules',
+        'notifications',
+        'patients',
+        'persons',
+        'radifs',
+        'regions',
+        'semats',
+        'tahsils',
+        'task_activities',
+        'ticket_comment_reactions',
+        'ticket_comments',
+        'tickets',
+        'todos',
+        'unit_populations',
+        'unit_type_relationships',
+        'unit_types',
+        'units',
+        'user_units',
+        'users',
+        'zabbix_devices',
+        'zabbix_sync_logs',
+    ]);
 });
