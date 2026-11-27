@@ -12,6 +12,7 @@ parameters:
         - resources/views/livewire
         - packages/core/src
         - packages/diseases/src
+        - packages/diseases/resources/views/livewire
     excludePaths:
         - vendor
         - node_modules (?)

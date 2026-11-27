@@ -65,7 +65,11 @@ echo ""
 # 2. Blade component executable-line count (static, same method as #865).
 BLADE_TOTAL=0
 BLADE_FILES=0
-for f in $(grep -rl "return new class extends Component" resources/views/livewire/ 2>/dev/null); do
+# Package components (issue #1693) count the same as root ones.
+LIVEWIRE_ROOTS="resources/views/livewire $(ls -d packages/*/resources/views/livewire 2>/dev/null | tr '\n' ' ')"
+TEST_ROOTS="tests $(ls -d packages/*/tests 2>/dev/null | tr '\n' ' ')"
+
+for f in $(grep -rl "return new class extends Component" $LIVEWIRE_ROOTS 2>/dev/null); do
     COUNT=$(php -r '
         $src = file_get_contents($argv[1]);
         $start = strpos($src, "return new class extends Component");
@@ -108,8 +112,8 @@ FILE_COUNT=0
 METHOD_TOTAL=0
 REF_TOTAL=0
 
-for f in $(find resources/views/livewire -name '*.blade.php' | sort); do
-    REL="${f#resources/views/livewire/}"
+for f in $(find $LIVEWIRE_ROOTS -name '*.blade.php' | sed 's#^\(.*resources/views/livewire/\)\(.*\)$#\2\t\1\2#' | sort | cut -f2); do
+    REL="${f#*resources/views/livewire/}"
     REL="${REL%.blade.php}"
     # Livewire's Finder strips the ⚡ prefix (and its variation selectors)
     # from SFC names, and the suites spell a component with EITHER
@@ -118,11 +122,11 @@ for f in $(find resources/views/livewire -name '*.blade.php' | sort); do
     DOT=$(printf '%s' "$SLASH" | tr '/' '.')
 
     METHODS=$(grep -o "public function" "$f" | wc -l)
-    REFS=$(grep -rhoF -e "test('$DOT'" tests/ | wc -l)
+    REFS=$(grep -rhoF -e "test('$DOT'" $TEST_ROOTS | wc -l)
     if [ "$SLASH" != "$DOT" ]; then
         # Only for nested files: for a root-level file the two patterns are
         # identical, and `grep -F -e p -e p` prints every match TWICE.
-        REFS=$((REFS + $(grep -rhoF -e "test('$SLASH'" tests/ | wc -l)))
+        REFS=$((REFS + $(grep -rhoF -e "test('$SLASH'" $TEST_ROOTS | wc -l)))
     fi
 
     # A Blade file with no anonymous component class is a partial view: it
@@ -153,7 +157,7 @@ printf '%s' "$ROWS" | sort -k1,1n -k2,2nr -k4,4 | awk '$1 == 0 { printf "  - %s 
 echo ""
 echo "Totals: ${FILE_COUNT} files, ${METHOD_TOTAL} public methods, ${REF_TOTAL} test references."
 echo "METHODS = \`public function\` occurrences in the file. TEST-REFS ="
-echo "\`test('<name>'\` occurrences under tests/ where <name> is this file's"
+echo "\`test('<name>'\` occurrences under tests/ (and packages/*/tests/) where <name> is this file's"
 echo "own name in dot OR slash form (Livewire accepts both, ⚡ stripped the"
 echo "way its Finder derives SFC names). Dynamic Livewire::test(\$component)"
 echo "calls name no file, so they cannot be attributed and are not counted."

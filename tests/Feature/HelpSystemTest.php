@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\View;
 use Livewire\Livewire;
 use Tests\Support\Concerns\InteractsWithTestSetup;
 use Tests\Support\SourceRoots;
@@ -115,8 +116,10 @@ function helpButtonCount(string $path, array &$seen = []): int
 
     if (preg_match_all("/@include\(\s*'([^']+)'/", $source, $matches)) {
         foreach ($matches[1] as $view) {
+            // The view finder, not resource_path(): a package's partial
+            // (issue #1693) resolves under the same name from its own path.
             $count += helpButtonCount(
-                resource_path('views/'.str_replace('.', '/', $view).'.blade.php'),
+                View::exists($view) ? View::getFinder()->find($view) : '',
                 $seen,
             );
         }
@@ -304,12 +307,15 @@ it('renders every registered help content section', function () {
 
 it('has a content file for every registered help section', function () {
     foreach (HelpSections::all() as $section) {
-        expect(resource_path("views/components/help/content/{$section}.blade.php"))->toBeFile();
+        expect(View::exists("components.help.content.{$section}"))->toBeTrue();
     }
 });
 
 it('registers every help content file', function () {
-    $files = collect(File::files(resource_path('views/components/help/content')))
+    $directories = [resource_path('views/components/help/content'), ...(File::glob(base_path('packages/*/resources/views/components/help/content')) ?: [])];
+
+    $files = collect($directories)
+        ->flatMap(fn (string $directory) => File::files($directory))
         ->map(fn ($file) => basename($file->getFilename(), '.blade.php'))
         ->sort()
         ->values()

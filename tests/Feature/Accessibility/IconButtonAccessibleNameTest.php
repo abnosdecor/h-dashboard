@@ -329,7 +329,9 @@ class IconButtonAccessibleNameTest extends TestCase
 
     private function relative(string $path): string
     {
-        return str_replace(resource_path().'/', '', $path);
+        // Root views stay relative to resources/; package views (#1693) keep
+        // their packages/<p>/… prefix so a failure names the real file.
+        return str_replace([resource_path().'/', base_path().'/'], '', $path);
     }
 
     private function condense(string $tag): string

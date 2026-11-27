@@ -79,7 +79,8 @@ class CoverageReportComponentTableTest extends TestCase
     }
 
     /**
-     * Every Blade file under resources/views/livewire, counted independently
+     * Every Blade file under resources/views/livewire and every package's
+     * resources/views/livewire (issue #1693), counted independently
      * of the script: `public function` occurrences per file, and test
      * references naming it in either separator spelling (Livewire accepts
      * `tickets.inbox` and `tickets/inbox` for the same component, and strips
@@ -92,7 +93,12 @@ class CoverageReportComponentTableTest extends TestCase
         $tests = $this->allTestsSource();
         $rows = [];
 
-        foreach ($this->filesUnder('resources/views/livewire') as $path) {
+        $paths = [];
+        foreach (['resources/views/livewire', ...$this->packageDirectories('resources/views/livewire')] as $root) {
+            $paths = [...$paths, ...$this->filesUnder($root)];
+        }
+
+        foreach ($paths as $path) {
             if (! str_ends_with($path, '.blade.php')) {
                 continue;
             }
@@ -122,6 +128,22 @@ class CoverageReportComponentTableTest extends TestCase
     }
 
     /**
+     * `packages/<p>/<relative>` directories, relative to the repo root.
+     *
+     * @return list<string>
+     */
+    private function packageDirectories(string $relative): array
+    {
+        $directories = [];
+        foreach (glob(base_path('packages/*/'.$relative), GLOB_ONLYDIR) ?: [] as $directory) {
+            $directories[] = substr($directory, strlen(base_path()) + 1);
+        }
+        sort($directories);
+
+        return $directories;
+    }
+
+    /**
      * @return list<string>
      */
     private function filesUnder(string $relativeDirectory): array
@@ -143,14 +165,17 @@ class CoverageReportComponentTableTest extends TestCase
     }
 
     /**
-     * Everything under tests/ concatenated — the same file set `grep -r`
-     * scans, with a newline between files so a match can never span two.
+     * Everything under tests/ and every package's tests/ concatenated — the
+     * same file set `grep -r` scans, with a newline between files so a match
+     * can never span two.
      */
     private function allTestsSource(): string
     {
         $all = '';
-        foreach ($this->filesUnder('tests') as $path) {
-            $all .= (string) file_get_contents($path)."\n";
+        foreach (['tests', ...$this->packageDirectories('tests')] as $root) {
+            foreach ($this->filesUnder($root) as $path) {
+                $all .= (string) file_get_contents($path)."\n";
+            }
         }
 
         return $all;

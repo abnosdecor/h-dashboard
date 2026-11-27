@@ -117,27 +117,32 @@ class GeocodingFetchMigrationTest extends TestCase
     {
         $files = [];
 
-        $iterator = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator(resource_path()),
-        );
+        // Root resources/ plus every package's resources/ (issue #1693).
+        $roots = [resource_path(), ...(glob(base_path('packages/*/resources'), GLOB_ONLYDIR) ?: [])];
 
-        foreach ($iterator as $file) {
-            if (! $file instanceof SplFileInfo || ! $file->isFile()) {
-                continue;
-            }
-
-            $name = $file->getFilename();
-
-            if (! preg_match('/\.(js|ts|php)$/', $name)) {
-                continue;
-            }
-
-            $relative = 'resources/'.ltrim(
-                substr($file->getPathname(), strlen(resource_path())),
-                DIRECTORY_SEPARATOR,
+        foreach ($roots as $root) {
+            $iterator = new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($root),
             );
 
-            $files[str_replace(DIRECTORY_SEPARATOR, '/', $relative)] = (string) file_get_contents($file->getPathname());
+            foreach ($iterator as $file) {
+                if (! $file instanceof SplFileInfo || ! $file->isFile()) {
+                    continue;
+                }
+
+                $name = $file->getFilename();
+
+                if (! preg_match('/\.(js|ts|php)$/', $name)) {
+                    continue;
+                }
+
+                $relative = ltrim(
+                    substr($file->getPathname(), strlen(base_path())),
+                    DIRECTORY_SEPARATOR,
+                );
+
+                $files[str_replace(DIRECTORY_SEPARATOR, '/', $relative)] = (string) file_get_contents($file->getPathname());
+            }
         }
 
         return $files;

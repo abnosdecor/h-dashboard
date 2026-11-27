@@ -41,4 +41,9 @@ class DiseasesServiceProvider extends ModuleServiceProvider
             ],
         );
     }
+
+    protected function bootModule(): void
+    {
+        $this->loadModuleViewsFrom(__DIR__.'/../resources/views');
+    }
 }

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use HDashboard\Core\Help\HelpSections;
 use Illuminate\Support\Facades\File;
+use Tests\Support\SourceRoots;
 use Tests\TestCase;
 
 /**
@@ -25,8 +26,6 @@ use Tests\TestCase;
  */
 final class HelpSectionGuardTest extends TestCase
 {
-    private const VIEW_ROOT = 'resources/views';
-
     private const HELP_MODAL = 'resources/views/components/help/modal.blade.php';
 
     private const HELP_BUTTON = 'resources/views/components/help/button.blade.php';
@@ -311,17 +310,16 @@ final class HelpSectionGuardTest extends TestCase
     }
 
     /**
-     * Every `.blade.php` file under resources/views, relative to the repo root.
+     * Every `.blade.php` file under resources/views and every package's
+     * resources/views (issue #1693), relative to the repo root.
      *
      * @return array<int, string>
      */
     private function viewFiles(): array
     {
-        $root = base_path(self::VIEW_ROOT);
-
         $files = [];
 
-        foreach (File::allFiles($root) as $file) {
+        foreach (SourceRoots::allFiles(SourceRoots::viewRoots()) as $file) {
             if (! str_ends_with($file->getFilename(), '.blade.php')) {
                 continue;
             }
@@ -347,8 +345,13 @@ final class HelpSectionGuardTest extends TestCase
     {
         $sections = [];
 
-        foreach (File::glob(base_path(self::HELP_CONTENT_DIR).'/*.blade.php') as $path) {
-            $sections[] = basename($path, '.blade.php');
+        // Core content plus each package's (issue #1693).
+        $directories = [base_path(self::HELP_CONTENT_DIR), ...(File::glob(base_path('packages/*/resources/views/components/help/content')) ?: [])];
+
+        foreach ($directories as $directory) {
+            foreach (File::glob($directory.'/*.blade.php') as $path) {
+                $sections[] = basename($path, '.blade.php');
+            }
         }
 
         sort($sections);
