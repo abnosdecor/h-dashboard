@@ -138,6 +138,10 @@ Diseases surface still owned by core code (to be handled in 0a/0b):
 - A step's verification fails twice after a reasonable fix attempt.
 
 ## Environment notes for follow-up runs
+- The sandbox can come up without PHP/PostgreSQL: `apt-get update` first, then php8.4-* (incl. `php8.4-pgsql`),
+  `postgresql-17 postgresql-17-postgis-3`; role `h_dashboard` with the password from local `.env.testing`.
+- A full serial `composer test` here takes ~28 min (> the 20-min background cap): run the test files in
+  two halves (`find tests/Unit tests/Feature packages/*/tests -name '*Test.php' | sort | split -n l/2`).
 - PHP 8.4 + PostgreSQL 17 + PostGIS 3 (local apt); test DB `h_dashboard_test`, role `h_dashboard`.
   `.env.testing` gets a local APP_KEY from `composer test` — it is `skip-worktree` locally, never commit it.
 - Full suite is ~8–10 min serial: run `composer test` in the background and poll the log.
@@ -158,7 +162,9 @@ Commits are on `abnosdecor/h-dashboard` branch `abnos`.
 | 0a.6 without-diseases tests (`Tests\Support\Compositions\WithoutDiseasesTestCase`, env set before app boot) | done | `ee5d110f` |
 | D9 Livewire spike: `loadModuleViewsFrom()`; `⚡name` + self-named SFC + `@include` partials resolve from a package path | done — **no STOP** | `eec3b405` |
 | 0b prep: static guard tests scan `packages/*/src` + `packages/*/resources/views` via `Tests\Support\SourceRoots` | done | `98393fef` |
-| 0b.7–11 diseases move | todo | |
+| 0b help registry: `ModuleManifest::$helpSections`, `HDashboard\Core\Help\HelpSections::all()` (config core list + module sections); `disease` leaves `config/help.php`; modal + help tests read the merged list | done | `dc4a5ccf` |
+| 0b.1 views: `livewire/disease/*` + `help/content/disease` → `packages/diseases/resources/views`, `loadModuleViewsFrom()`; HelpSystem/HelpSectionGuard/IconButton/Geocoding/CoverageReport tests + `scripts/coverage-report.sh` + `phpstan.neon` follow package view roots | done | `0e389f29` |
+| 0b.2–9 routes, sidebar, PHP code, guards, migrations, tests, docs | todo | |
 | Phase 1 / 2 / 3 | todo | |
 
 Verification (this environment, PHP 8.4.28, PostgreSQL 17 + PostGIS 3, serial `composer test`):
@@ -170,24 +176,24 @@ Verification (this environment, PHP 8.4.28, PostgreSQL 17 + PostGIS 3, serial `c
 - `composer phpstan`: `[OK] No errors`, baseline file untouched (0 new entries).
 - `migrate:fresh --seed` green in both compositions (default; `HD_MODULE_DISEASES=false` → 0 diseases, no `manage_diseases`).
 - E2E/Playwright + CSP jobs **not run** here (no browser stack) — CI is the authority.
+- `0e389f29` (2026-11-27, PHP 8.4.28, serial, split in two halves because one run exceeds the 20-min sandbox limit):
+  `1 skipped, 1961 passed` + `2285 passed` = **4246 passed, 1 skipped, 0 failed**; `phpstan` OK (0 new baseline entries); pint clean.
 
 ## Next up (Phase 0b — the physical diseases move)
 
 Do these as separate commits, each with the targeted tests + full suite green:
 
-1. **Views:** `git mv resources/views/livewire/disease` → `packages/diseases/resources/views/livewire/disease`
-   and `resources/views/components/help/content/disease.blade.php` → `packages/diseases/resources/views/components/help/content/`.
-   Call `$this->loadModuleViewsFrom(__DIR__.'/../resources/views')` in `DiseasesServiceProvider::bootModule()`.
-   Then fix tests that hard-code those paths: `HelpSystemTest` (help content via `resource_path`,
-   bidirectional section↔file check `:293-310`, `@include` follower `:95-120`), `CoverageReportComponentTableTest`
-   (`filesUnder('resources/views/livewire')` — decide: list package components too), `IconButtonAccessibleNameTest::relative()`
-   (strip base path for package files), `GeocodingFetchMigrationTest` (`resource_path()` walk → add package `resources/`).
+1. ~~Views~~ — done (`0e389f29`). Help sections are now module-contributed (`dc4a5ccf`), so a
+   deployment without diseases no longer `@include`s a missing `components.help.content.disease`.
 2. **Routes:** move the two `manage_diseases` web groups (`routes/web.php:116-132`) to
    `packages/diseases/routes/web.php` and the three `/api/gis/disease*` routes (`routes/api.php:290-294`) to
    `packages/diseases/routes/api.php`; register both from `bootModule()` inside the **same** middleware stacks
    (`web` + auth + `unit_context` outer group; `api` + `auth:sanctum` + `ability:gis:read` + `role_or_permission:map|bw`).
    Read `bootstrap/app.php` / the route provider first to copy the outer group exactly. Update
-   `HelpSystemTest` (parses `routes/web.php` line by line) and `SidebarPermissionsTest::LINKS` handling.
+   `HelpSystemTest` (parses `routes/web.php` line by line — make `routedComponents()` also read
+   `packages/*/routes/web.php`) and `SidebarPermissionsTest::LINKS` handling. Check whether
+   `loadRoutesFrom()` in a package provider runs before or after `withRouting()` files (route
+   order only matters for overlapping URIs; `/disease*` has none) and that `route:cache` still works.
 3. **Sidebar:** wrap `layouts/app.blade.php:282-289` in a registry check (`app(ModuleRegistry::class)->has('diseases')`)
    — or add a menu-contribution slot; also remove `manage_diseases` from the `/search` link only if search stops covering diseases (it does not today — keep).
    Map dashboard disease layer toggle (`map/map-dashboard.blade.php:213-260`): render only when diseases is registered.
