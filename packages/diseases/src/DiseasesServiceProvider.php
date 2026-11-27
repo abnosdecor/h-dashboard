@@ -10,8 +10,8 @@ use HDashboard\Core\Modules\ModuleServiceProvider;
  * The diseases module (issue #1693, Phase 0 pilot).
  *
  * Phase 0a: the module's code still lives in the root app; this provider
- * already owns the module's registrations — its backup tables, its permission
- * and its seeder — so a deployment without diseases (`HD_MODULE_DISEASES=false`
+ * already owns the module's registrations — its backup tables, its permission,
+ * its seeder and its help section — so a deployment without diseases (`HD_MODULE_DISEASES=false`
  * or the package not installed) has none of them. Phase 0b moves the code
  * itself into this package (docs/modularization/PLAN.md).
  */
@@ -35,6 +35,9 @@ class DiseasesServiceProvider extends ModuleServiceProvider
             ],
             seeders: [
                 DiseaseSeeder::class,
+            ],
+            helpSections: [
+                'disease',
             ],
         );
     }

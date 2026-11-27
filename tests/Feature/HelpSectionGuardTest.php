@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use HDashboard\Core\Help\HelpSections;
 use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
@@ -190,7 +191,7 @@ final class HelpSectionGuardTest extends TestCase
 
         $this->assertCount(self::CONTENT_SECTIONS, $contents);
 
-        $registered = config('help.sections');
+        $registered = HelpSections::all();
         sort($registered);
 
         $this->assertSame(
@@ -202,9 +203,9 @@ final class HelpSectionGuardTest extends TestCase
         $modal = File::get(base_path(self::HELP_MODAL));
 
         $this->assertStringContainsString(
-            "config('help.sections')",
+            'HelpSections::all()',
             $modal,
-            'مودال باید لیست sectionها را از config/help.php بخواند.',
+            'مودال باید لیست sectionها را از HelpSections::all() (config/help.php + ماژول‌ها) بخواند.',
         );
 
         $this->assertStringContainsString(

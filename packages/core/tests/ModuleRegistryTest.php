@@ -1,6 +1,7 @@
 <?php
 
 use App\Support\Backup\TableRegistry;
+use HDashboard\Core\Help\HelpSections;
 use HDashboard\Core\Modules\ModuleManifest;
 use HDashboard\Core\Modules\ModuleRegistry;
 use Tests\TestCase;
@@ -91,4 +92,30 @@ test('the full composition backs up the same 32 tables as before the split', fun
         'zabbix_devices',
         'zabbix_sync_logs',
     ]);
+});
+
+test('help sections are every module contribution in registration order', function () {
+    $registry = new ModuleRegistry;
+    $registry->register(new ModuleManifest('b_mod', helpSections: ['zeta']));
+    $registry->register(new ModuleManifest('a_mod', helpSections: ['alpha', 'beta']));
+
+    expect($registry->helpSections())->toBe(['zeta', 'alpha', 'beta']);
+});
+
+test('the help registry appends module sections after the core config list', function () {
+    $registry = new ModuleRegistry;
+    $registry->register(new ModuleManifest('extra', helpSections: ['extra-section']));
+    app()->instance(ModuleRegistry::class, $registry);
+    config(['help.sections' => ['dashboard', 'units']]);
+
+    expect(HelpSections::all())->toBe(['dashboard', 'units', 'extra-section']);
+});
+
+test('a help section cannot be registered by both core and a module', function () {
+    $registry = new ModuleRegistry;
+    $registry->register(new ModuleManifest('extra', helpSections: ['units']));
+    app()->instance(ModuleRegistry::class, $registry);
+    config(['help.sections' => ['dashboard', 'units']]);
+
+    expect(fn () => HelpSections::all())->toThrow(LogicException::class);
 });

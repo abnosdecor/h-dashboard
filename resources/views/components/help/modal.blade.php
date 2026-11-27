@@ -6,9 +6,10 @@
     // view's data. Livewire shares the rendering instance as $__livewire, which
     // lets us read the open flag without touching the call sites.
     $helpModalOpen = data_get($__livewire ?? null, $wireModel, false);
-    // #1535: one registry. The section list lives in config/help.php; the same
-    // list is handed to Alpine below so `noHelpContent()` cannot drift from it.
-    $helpSections = config('help.sections');
+    // #1535: one registry. Core sections live in config/help.php, module
+    // sections come from their packages (#1693); the same merged list is handed
+    // to Alpine below so `noHelpContent()` cannot drift from it.
+    $helpSections = \HDashboard\Core\Help\HelpSections::all();
 @endphp
 
 <div

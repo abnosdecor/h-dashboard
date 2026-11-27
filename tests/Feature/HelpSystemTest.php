@@ -5,6 +5,7 @@ use App\Models\Unit;
 use App\Models\User;
 use App\View\Components\AppBrand;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Core\Help\HelpSections;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -294,7 +295,7 @@ it('keeps the unknown-section fallback when the help modal is open', function ()
 it('renders every registered help content section', function () {
     makeHelpUser();
 
-    foreach (config('help.sections') as $section) {
+    foreach (HelpSections::all() as $section) {
         $content = view("components.help.content.{$section}")->render();
 
         expect($content)->toBeString()->not->toBeEmpty();
@@ -302,7 +303,7 @@ it('renders every registered help content section', function () {
 });
 
 it('has a content file for every registered help section', function () {
-    foreach (config('help.sections') as $section) {
+    foreach (HelpSections::all() as $section) {
         expect(resource_path("views/components/help/content/{$section}.blade.php"))->toBeFile();
     }
 });
@@ -314,7 +315,7 @@ it('registers every help content file', function () {
         ->values()
         ->all();
 
-    $registered = collect(config('help.sections'))->sort()->values()->all();
+    $registered = collect(HelpSections::all())->sort()->values()->all();
 
     expect($files)->toBe($registered);
 });
@@ -354,7 +355,7 @@ it('gives every routed page a help button except the allowlist', function () {
 });
 
 it('points every help button at a registered section', function () {
-    $registered = config('help.sections');
+    $registered = HelpSections::all();
     $unknown = [];
 
     foreach (SourceRoots::allFiles(SourceRoots::viewRoots()) as $file) {

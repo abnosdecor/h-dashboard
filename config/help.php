@@ -14,6 +14,10 @@ return [
     | iterates this list, so a registered section with no file fails loudly
     | (Blade `@include`, not `@includeIf`).
     |
+    | Core sections only: an optional module package registers its own section
+    | through its module manifest (issue #1693). Readers take the merged list
+    | from `HDashboard\Core\Help\HelpSections::all()`, never this key alone.
+    |
     */
     'sections' => [
         'dashboard',
@@ -37,7 +41,6 @@ return [
         'search',
         'profile',
         'hr-dashboard',
-        'disease',
         'maintenance',
         'org-chart',
         'zabbix-devices',

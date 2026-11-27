@@ -130,4 +130,22 @@ class ModuleRegistry
 
         return $seeders;
     }
+
+    /**
+     * Every registered module's help sections, in registration order.
+     *
+     * @return list<string>
+     */
+    public function helpSections(): array
+    {
+        $sections = [];
+
+        foreach ($this->modules as $manifest) {
+            foreach ($manifest->helpSections as $section) {
+                $sections[] = $section;
+            }
+        }
+
+        return $sections;
+    }
 }

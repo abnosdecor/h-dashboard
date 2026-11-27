@@ -3,6 +3,7 @@
 use App\Support\Backup\TableRegistry;
 use Database\Seeders\DiseaseSeeder;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Core\Help\HelpSections;
 use HDashboard\Core\Modules\ModuleRegistry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Permission;
@@ -35,4 +36,10 @@ test('the permission seeder creates manage_diseases and grants it to admin', fun
 
 test('the database seeder runs the disease reference seeder', function () {
     expect(app(ModuleRegistry::class)->seeders())->toContain(DiseaseSeeder::class);
+});
+
+test('the help registry lists the disease section', function () {
+    expect(app(ModuleRegistry::class)->helpSections())->toBe(['disease'])
+        ->and(HelpSections::all())->toContain('disease')
+        ->and(config('help.sections'))->not->toContain('disease');
 });

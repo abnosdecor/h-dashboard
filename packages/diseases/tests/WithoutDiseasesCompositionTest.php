@@ -2,6 +2,7 @@
 
 use App\Support\Backup\TableRegistry;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Core\Help\HelpSections;
 use HDashboard\Core\Modules\ModuleRegistry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Permission;
@@ -49,4 +50,9 @@ test('the permission seeder does not create manage_diseases', function () {
 
 test('the database seeder has no disease reference seeder', function () {
     expect(app(ModuleRegistry::class)->seeders())->toBe([]);
+});
+
+test('the help registry has no disease section', function () {
+    expect(HelpSections::all())->not->toContain('disease')
+        ->and(app(ModuleRegistry::class)->helpSections())->toBe([]);
 });
