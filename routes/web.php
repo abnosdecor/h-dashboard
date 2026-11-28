@@ -113,24 +113,6 @@ Route::middleware('auth')->group(function () {
             Route::livewire('/hr/org-chart', 'hr.org-chart')->name('hr.org-chart');
         });
 
-        // مدیریت بیماری‌ها و فیلدهایشان (Issue #1242، فاز ۲) — ورودی منو در
-        // فاز ۴ (#1246) آمد.
-        Route::middleware('role_or_permission:manage_diseases')->group(function () {
-            // Issue #1246، فاز ۴: دو صفحهٔ باقی‌مانده. گروه `unit_context` بیرونی
-            // است (بالاتر)، پس `ValidateUnitContext` خودکار اعمال می‌شود.
-            Route::livewire('/disease', 'disease.index')->name('disease.index');
-            Route::livewire('/disease/create', 'disease.create')->name('disease.create');
-
-            Route::livewire('/disease/manage', 'disease.manage')->name('disease.manage');
-        });
-
-        // پروندهٔ بیماران (Issue #1243، فاز ۲) — گروه جدا، نه تودرتو با
-        // `disease.manage`/`map` (nesting = AND). صفحه unit-scoped نیست؛
-        // دسترسی مستقیم فقط با همین پرمیژن است (اسپک §4.1). ورودی منو فاز ۴.
-        Route::middleware('role_or_permission:manage_diseases')->group(function () {
-            Route::livewire('/disease/patients', 'disease.patients')->name('disease.patients');
-        });
-
         Route::middleware('role_or_permission:map')->group(function () {
             Route::livewire('/maps/route', 'maps/route');
             Route::livewire('/maps/route2', 'maps/route2');

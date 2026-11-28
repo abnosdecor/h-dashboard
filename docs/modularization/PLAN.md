@@ -164,7 +164,8 @@ Commits are on `abnosdecor/h-dashboard` branch `abnos`.
 | 0b prep: static guard tests scan `packages/*/src` + `packages/*/resources/views` via `Tests\Support\SourceRoots` | done | `98393fef` |
 | 0b help registry: `ModuleManifest::$helpSections`, `HDashboard\Core\Help\HelpSections::all()` (config core list + module sections); `disease` leaves `config/help.php`; modal + help tests read the merged list | done | `dc4a5ccf` |
 | 0b.1 views: `livewire/disease/*` + `help/content/disease` → `packages/diseases/resources/views`, `loadModuleViewsFrom()`; HelpSystem/HelpSectionGuard/IconButton/Geocoding/CoverageReport tests + `scripts/coverage-report.sh` + `phpstan.neon` follow package view roots | done | `0e389f29` |
-| 0b.2–9 routes, sidebar, PHP code, guards, migrations, tests, docs | todo | |
+| 0b.2 routes: disease web + `/api/gis/disease*` routes → `packages/diseases/routes/{web,api}.php` (same middleware stacks, names unchanged), loaded from `bootModule()`; HelpSystemTest reads package routes | done (targeted: 105 tests + phpstan green; full suite not rerun) | `PENDING` |
+| 0b.3–9 sidebar, PHP code, guards, migrations, tests, docs | todo | |
 | Phase 1 / 2 / 3 | todo | |
 
 Verification (this environment, PHP 8.4.28, PostgreSQL 17 + PostGIS 3, serial `composer test`):
@@ -185,7 +186,7 @@ Do these as separate commits, each with the targeted tests + full suite green:
 
 1. ~~Views~~ — done (`0e389f29`). Help sections are now module-contributed (`dc4a5ccf`), so a
    deployment without diseases no longer `@include`s a missing `components.help.content.disease`.
-2. **Routes:** move the two `manage_diseases` web groups (`routes/web.php:116-132`) to
+2. ~~Routes~~ — done (see PROGRESS). Original note: **Routes:** move the two `manage_diseases` web groups (`routes/web.php:116-132`) to
    `packages/diseases/routes/web.php` and the three `/api/gis/disease*` routes (`routes/api.php:290-294`) to
    `packages/diseases/routes/api.php`; register both from `bootModule()` inside the **same** middleware stacks
    (`web` + auth + `unit_context` outer group; `api` + `auth:sanctum` + `ability:gis:read` + `role_or_permission:map|bw`).

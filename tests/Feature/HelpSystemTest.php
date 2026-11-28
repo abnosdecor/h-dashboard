@@ -78,15 +78,19 @@ function routedLivewirePageComponents(): array
 {
     $components = [];
 
-    foreach (file(base_path('routes/web.php')) as $line) {
-        $line = trim($line);
+    $files = array_merge([base_path('routes/web.php')], glob(base_path('packages/*/routes/web.php')) ?: []);
 
-        if (str_starts_with($line, '//')) {
-            continue;
-        }
+    foreach ($files as $file) {
+        foreach (file($file) as $line) {
+            $line = trim($line);
 
-        if (preg_match("/Route::livewire\(\s*'[^']*'\s*,\s*'([^']+)'/", $line, $matches)) {
-            $components[] = $matches[1];
+            if (str_starts_with($line, '//')) {
+                continue;
+            }
+
+            if (preg_match("/Route::livewire\(\s*'[^']*'\s*,\s*'([^']+)'/", $line, $matches)) {
+                $components[] = $matches[1];
+            }
         }
     }
 

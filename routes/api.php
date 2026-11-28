@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Api\DiseaseMapController;
 use App\Http\Controllers\Api\GisController;
 use App\Http\Controllers\Api\HardwareAuditController;
 use App\Http\Controllers\Api\HardwareController;
@@ -286,11 +285,5 @@ Route::middleware(['auth:sanctum', 'throttle:api-user'])->group(function () {
             ->name('api.gis.tickets');
         Route::get('/stats', [GisController::class, 'stats'])->name('api.gis.stats');
         Route::get('/clusters', [GisController::class, 'clusters'])->name('api.gis.clusters');
-
-        // Disease layer (issue #1245) — same gate as the rest of the group:
-        // `gis:read` + `map|bw`. Read-only aggregates, no `manage_diseases`.
-        Route::get('/diseases', [DiseaseMapController::class, 'diseases'])->name('api.gis.diseases');
-        Route::get('/disease-stats', [DiseaseMapController::class, 'stats'])->name('api.gis.disease-stats');
-        Route::get('/disease-map', [DiseaseMapController::class, 'map'])->name('api.gis.disease-map');
     });
 });

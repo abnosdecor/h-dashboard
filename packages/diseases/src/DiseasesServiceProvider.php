@@ -45,5 +45,7 @@ class DiseasesServiceProvider extends ModuleServiceProvider
     protected function bootModule(): void
     {
         $this->loadModuleViewsFrom(__DIR__.'/../resources/views');
+        $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
+        $this->loadRoutesFrom(__DIR__.'/../routes/api.php');
     }
 }
