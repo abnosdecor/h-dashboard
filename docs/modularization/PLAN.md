@@ -164,7 +164,7 @@ Commits are on `abnosdecor/h-dashboard` branch `abnos`.
 | 0b prep: static guard tests scan `packages/*/src` + `packages/*/resources/views` via `Tests\Support\SourceRoots` | done | `98393fef` |
 | 0b help registry: `ModuleManifest::$helpSections`, `HDashboard\Core\Help\HelpSections::all()` (config core list + module sections); `disease` leaves `config/help.php`; modal + help tests read the merged list | done | `dc4a5ccf` |
 | 0b.1 views: `livewire/disease/*` + `help/content/disease` → `packages/diseases/resources/views`, `loadModuleViewsFrom()`; HelpSystem/HelpSectionGuard/IconButton/Geocoding/CoverageReport tests + `scripts/coverage-report.sh` + `phpstan.neon` follow package view roots | done | `0e389f29` |
-| 0b.2 routes: disease web + `/api/gis/disease*` routes → `packages/diseases/routes/{web,api}.php` (same middleware stacks, names unchanged), loaded from `bootModule()`; HelpSystemTest reads package routes | done (targeted: 105 tests + phpstan green; full suite not rerun) | `PENDING` |
+| 0b.2 routes: disease web + `/api/gis/disease*` routes → `packages/diseases/routes/{web,api}.php` (same middleware stacks, names unchanged), loaded from `bootModule()`; HelpSystemTest reads package routes | done (targeted: 105 tests + phpstan green; full suite not rerun) | `dbbae100` |
 | 0b.3–9 sidebar, PHP code, guards, migrations, tests, docs | todo | |
 | Phase 1 / 2 / 3 | todo | |
 
