@@ -195,7 +195,7 @@ Do these as separate commits, each with the targeted tests + full suite green:
    `packages/*/routes/web.php`) and `SidebarPermissionsTest::LINKS` handling. Check whether
    `loadRoutesFrom()` in a package provider runs before or after `withRouting()` files (route
    order only matters for overlapping URIs; `/disease*` has none) and that `route:cache` still works.
-3. **Sidebar:** wrap `layouts/app.blade.php:282-289` in a registry check (`app(ModuleRegistry::class)->has('diseases')`)
+3. ~~Sidebar~~ — done (8c165c9e). Original: **Sidebar:** wrap `layouts/app.blade.php:282-289` in a registry check (`app(ModuleRegistry::class)->has('diseases')`)
    — or add a menu-contribution slot; also remove `manage_diseases` from the `/search` link only if search stops covering diseases (it does not today — keep).
    Map dashboard disease layer toggle (`map/map-dashboard.blade.php:213-260`): render only when diseases is registered.
 4. **PHP code:** move `app/Models/{Disease,DiseaseCase,DiseaseFieldDef,Patient}.php`, `app/Services/Disease/*`,
@@ -221,3 +221,5 @@ Do these as separate commits, each with the targeted tests + full suite green:
 
 STOP watch for 0b: if moving routes requires changing the outer middleware group definition in core (rather than
 re-using it), stop and record the options here.
+
+- Phase 0b.3 (8c165c9e): sidebar + map disease layer guarded by ModuleRegistry; targeted tests (91), pint, phpstan green. Next: step 4 (PHP code move).
