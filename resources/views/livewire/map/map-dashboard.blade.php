@@ -1,7 +1,8 @@
 <?php
 use App\Models\Ticket;
-use Livewire\Component;
 use Livewire\Attributes\Url;
+use Livewire\Component;
+
 return new class extends Component
 {
     #[Url(as: 'bbox')]
@@ -210,6 +211,7 @@ return new class extends Component
                 <i class="fa fa-ticket"></i> تیکت‌ها
             </button>
             @endcanany
+            @if (app(\HDashboard\Core\Modules\ModuleRegistry::class)->has('diseases'))
             {{-- #1246: aggregate-only disease layer. Same `map` gate as the rest
                  of this page — `/api/gis/disease*` carries counts/rates, never
                  patient data (decision 18). --}}
@@ -219,6 +221,7 @@ return new class extends Component
                    @click="toggleLayer('diseases')">
                 <i class="fa fa-virus"></i> بیماری‌ها
             </button>
+            @endif
         </div>
 
         <!-- Filters -->
@@ -249,6 +252,7 @@ return new class extends Component
             </select>
         </div>
 
+        @if (app(\HDashboard\Core\Modules\ModuleRegistry::class)->has('diseases'))
         {{-- #1246: disease controls. Hidden until the layer is on; the row is
              full-width so `flex-wrap` pushes it onto a second line instead of
              squeezing the layer buttons. All state is Alpine — this panel does
@@ -289,6 +293,7 @@ return new class extends Component
                 <span class="text-base-content/60">نرخ در هر ۱۰٬۰۰۰ نفر</span>
             </div>
         </div>
+        @endif
 
         <!-- Stats Panel -->
         <div class="flex items-center gap-4 text-sm">
