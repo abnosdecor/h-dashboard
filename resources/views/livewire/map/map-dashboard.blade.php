@@ -1,8 +1,7 @@
 <?php
 use App\Models\Ticket;
-use Livewire\Attributes\Url;
 use Livewire\Component;
-
+use Livewire\Attributes\Url;
 return new class extends Component
 {
     #[Url(as: 'bbox')]
