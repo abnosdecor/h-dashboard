@@ -1,15 +1,15 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace HDashboard\Diseases\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\DiseaseMapRequest;
-use App\Http\Requests\DiseasePeriodRequest;
-use App\Models\Disease;
 use App\Services\CacheInvalidationServiceInterface;
-use App\Services\Disease\DiseaseAggregationService;
-use App\Services\Disease\DiseaseMapService;
 use App\Support\ScopeCacheKey;
+use HDashboard\Diseases\Http\Requests\DiseaseMapRequest;
+use HDashboard\Diseases\Http\Requests\DiseasePeriodRequest;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Services\Disease\DiseaseAggregationService;
+use HDashboard\Diseases\Services\Disease\DiseaseMapService;
 use Illuminate\Http\JsonResponse;
 
 /**

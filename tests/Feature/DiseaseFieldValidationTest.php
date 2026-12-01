@@ -2,9 +2,9 @@
 
 namespace Tests\Feature;
 
-use App\Models\Disease;
-use App\Models\DiseaseFieldDef;
-use App\Services\Disease\DiseaseFieldValidator;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Models\DiseaseFieldDef;
+use HDashboard\Diseases\Services\Disease\DiseaseFieldValidator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;

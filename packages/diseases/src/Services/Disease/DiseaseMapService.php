@@ -1,7 +1,9 @@
 <?php
 
-namespace App\Services\Disease;
+namespace HDashboard\Diseases\Services\Disease;
 
+use App\Models\Boundary;
+use App\Models\Unit;
 use App\Support\BaseUnitTypes;
 use App\Support\QuantileBuckets;
 use Carbon\Carbon;

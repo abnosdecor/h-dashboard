@@ -1,11 +1,11 @@
 <?php
 
-namespace Database\Factories;
+namespace HDashboard\Diseases\Database\Factories;
 
-use App\Models\Disease;
-use App\Models\DiseaseCase;
-use App\Models\Patient;
 use App\Models\Unit;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Models\DiseaseCase;
+use HDashboard\Diseases\Models\Patient;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class DiseaseCaseFactory extends Factory
 {
+    protected $model = DiseaseCase::class;
+
     public function definition(): array
     {
         return [

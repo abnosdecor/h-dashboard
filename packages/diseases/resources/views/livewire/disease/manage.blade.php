@@ -1,10 +1,10 @@
 <?php
 
-use App\Models\Disease;
-use App\Models\DiseaseCase;
-use App\Models\DiseaseFieldDef;
 use App\Traits\ClampsPageSize;
 use App\Traits\PersianNormalizer;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Models\DiseaseCase;
+use HDashboard\Diseases\Models\DiseaseFieldDef;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Validation\Rule;
@@ -376,7 +376,7 @@ return new class extends Component
     public function fields(): Collection
     {
         if ($this->selectedDiseaseId === null) {
-            return new Collection();
+            return new Collection;
         }
 
         return DiseaseFieldDef::query()

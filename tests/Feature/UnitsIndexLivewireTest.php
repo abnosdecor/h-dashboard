@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\DiseaseCase;
 use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\Ticket;
@@ -12,6 +11,7 @@ use App\Models\UnitPopulation;
 use App\Models\User;
 use App\Services\AccessService;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Diseases\Models\DiseaseCase;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;

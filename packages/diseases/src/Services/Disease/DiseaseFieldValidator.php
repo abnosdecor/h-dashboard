@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Services\Disease;
+namespace HDashboard\Diseases\Services\Disease;
 
-use App\Models\DiseaseFieldDef;
+use HDashboard\Diseases\Models\DiseaseFieldDef;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\ValidationException;

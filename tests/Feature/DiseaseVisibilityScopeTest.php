@@ -2,13 +2,13 @@
 
 namespace Tests\Feature;
 
-use App\Models\Disease;
-use App\Models\DiseaseCase;
-use App\Models\Patient;
 use App\Models\Unit;
 use App\Models\User;
 use App\Services\AccessService;
-use App\Services\Disease\DiseaseScope;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Models\DiseaseCase;
+use HDashboard\Diseases\Models\Patient;
+use HDashboard\Diseases\Services\Disease\DiseaseScope;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Session;
 use Tests\Support\Concerns\InteractsWithTestSetup;

@@ -2,18 +2,18 @@
 
 namespace Tests\Feature;
 
-use App\Http\Controllers\Api\DiseaseMapController;
 use App\Models\Boundary;
-use App\Models\Disease;
-use App\Models\DiseaseCase;
-use App\Models\DiseaseFieldDef;
-use App\Models\Patient;
 use App\Models\Region;
 use App\Models\Unit;
 use App\Models\UnitPopulation;
 use App\Models\User;
-use App\Services\Disease\DiseaseMapService;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Diseases\Http\Controllers\DiseaseMapController;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Models\DiseaseCase;
+use HDashboard\Diseases\Models\DiseaseFieldDef;
+use HDashboard\Diseases\Models\Patient;
+use HDashboard\Diseases\Services\Disease\DiseaseMapService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;

@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Models\Disease;
 use App\Models\Unit;
 use App\Models\User;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Diseases\Models\Disease;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Livewire\Livewire;

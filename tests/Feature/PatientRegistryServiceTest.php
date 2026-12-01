@@ -1,9 +1,9 @@
 <?php
 
 use App\Models\ActivityLog;
-use App\Models\Patient;
-use App\Services\PatientService;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Diseases\Models\Patient;
+use HDashboard\Diseases\Services\PatientService;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request as HttpTestRequest;

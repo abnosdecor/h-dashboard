@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Requests;
+namespace HDashboard\Diseases\Http\Requests;
 
+use App\Http\Requests\UnitScopedRequest;
 use App\Support\JalaliDateRange;
 use Carbon\Carbon;
 use Illuminate\Validation\Rule;

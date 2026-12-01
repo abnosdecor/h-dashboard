@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace HDashboard\Diseases\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

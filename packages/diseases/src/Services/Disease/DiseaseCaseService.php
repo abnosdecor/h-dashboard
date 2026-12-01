@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Services\Disease;
+namespace HDashboard\Diseases\Services\Disease;
 
-use App\Models\Disease;
-use App\Models\DiseaseCase;
-use App\Models\Patient;
 use App\Services\ActivityLogService;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Models\DiseaseCase;
+use HDashboard\Diseases\Models\Patient;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;

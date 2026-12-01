@@ -1,11 +1,11 @@
 <?php
 
-use App\Models\DiseaseCase;
-use App\Models\Patient;
 use App\Rules\IranianNationalCode;
 use App\Services\AccessService;
-use App\Services\PatientService;
 use App\Traits\PersianNormalizer;
+use HDashboard\Diseases\Models\DiseaseCase;
+use HDashboard\Diseases\Models\Patient;
+use HDashboard\Diseases\Services\PatientService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;

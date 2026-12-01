@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\DiseaseCase;
 use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\Ticket;
@@ -13,6 +12,7 @@ use App\Models\User;
 use App\Services\UnitDeletionImpact;
 use App\Services\UnitDeletionService;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Diseases\Models\DiseaseCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\Support\Concerns\InteractsWithTestSetup;

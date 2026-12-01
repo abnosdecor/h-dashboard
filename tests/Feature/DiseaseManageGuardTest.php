@@ -1,11 +1,11 @@
 <?php
 
-use App\Models\Disease;
-use App\Models\DiseaseCase;
-use App\Models\DiseaseFieldDef;
 use App\Models\Unit;
 use App\Models\User;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Models\DiseaseCase;
+use HDashboard\Diseases\Models\DiseaseFieldDef;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Spatie\Permission\PermissionRegistrar;

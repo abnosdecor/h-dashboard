@@ -1,8 +1,8 @@
 <?php
 
-namespace Database\Factories;
+namespace HDashboard\Diseases\Database\Factories;
 
-use App\Models\Disease;
+use HDashboard\Diseases\Models\Disease;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class DiseaseFactory extends Factory
 {
+    protected $model = Disease::class;
+
     public function definition(): array
     {
         /** @var array<int, array{name_fa: string, slug: string}> $catalogue */

@@ -1,13 +1,13 @@
 <?php
 
 use App\Models\ActivityLog;
-use App\Models\Disease;
-use App\Models\DiseaseCase;
-use App\Models\DiseaseFieldDef;
-use App\Models\Patient;
 use App\Models\Unit;
 use App\Services\AccessService;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Models\DiseaseCase;
+use HDashboard\Diseases\Models\DiseaseFieldDef;
+use HDashboard\Diseases\Models\Patient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Session;

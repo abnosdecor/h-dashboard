@@ -3,13 +3,13 @@
 namespace Tests\Feature;
 
 use App\Models\ActivityLog;
-use App\Models\Disease;
-use App\Models\DiseaseCase;
-use App\Models\DiseaseFieldDef;
-use App\Models\Patient;
 use App\Models\Unit;
-use App\Services\PatientService;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Models\DiseaseCase;
+use HDashboard\Diseases\Models\DiseaseFieldDef;
+use HDashboard\Diseases\Models\Patient;
+use HDashboard\Diseases\Services\PatientService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;

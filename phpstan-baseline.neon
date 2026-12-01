@@ -1285,10 +1285,10 @@ parameters:
 			path: app/Services/CacheInvalidationService.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\DiseaseCase\:\:\$cases\.$#'
+			message: '#^Access to an undefined property HDashboard\\Diseases\\Models\\DiseaseCase\:\:\$cases\.$#'
 			identifier: property.notFound
 			count: 1
-			path: app/Services/Disease/DiseaseAggregationService.php
+			path: packages/diseases/src/Services/Disease/DiseaseAggregationService.php
 
 		-
 			message: '#^Method App\\Services\\HardwareBulkAuditWriter\:\:batchInsertAudits\(\) has parameter \$hardwares with no type specified\.$#'

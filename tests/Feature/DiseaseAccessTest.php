@@ -2,14 +2,14 @@
 
 namespace Tests\Feature;
 
-use App\Http\Controllers\Api\DiseaseMapController;
-use App\Models\Disease;
-use App\Models\DiseaseCase;
 use App\Models\Region;
 use App\Models\Unit;
 use App\Models\User;
-use App\Services\Disease\DiseaseMapService;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Diseases\Http\Controllers\DiseaseMapController;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Models\DiseaseCase;
+use HDashboard\Diseases\Services\Disease\DiseaseMapService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Routing\Route;
 use Illuminate\Routing\Router;

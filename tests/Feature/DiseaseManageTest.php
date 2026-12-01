@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\Disease;
-use App\Models\DiseaseFieldDef;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Models\DiseaseFieldDef;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;

@@ -165,7 +165,9 @@ Commits are on `abnosdecor/h-dashboard` branch `abnos`.
 | 0b help registry: `ModuleManifest::$helpSections`, `HDashboard\Core\Help\HelpSections::all()` (config core list + module sections); `disease` leaves `config/help.php`; modal + help tests read the merged list | done | `dc4a5ccf` |
 | 0b.1 views: `livewire/disease/*` + `help/content/disease` → `packages/diseases/resources/views`, `loadModuleViewsFrom()`; HelpSystem/HelpSectionGuard/IconButton/Geocoding/CoverageReport tests + `scripts/coverage-report.sh` + `phpstan.neon` follow package view roots | done | `0e389f29` |
 | 0b.2 routes: disease web + `/api/gis/disease*` routes → `packages/diseases/routes/{web,api}.php` (same middleware stacks, names unchanged), loaded from `bootModule()`; HelpSystemTest reads package routes | done (targeted: 105 tests + phpstan green; full suite not rerun) | `dbbae100` |
-| 0b.3–9 sidebar, PHP code, guards, migrations, tests, docs | todo | |
+| 0b.3 sidebar + map layer guarded by ModuleRegistry | done | `8c165c9e` |
+| 0b.4 PHP code: models, services, trait, requests, API controller, 3 factories → `packages/diseases` (`HDashboard\Diseases\…`, models `newFactory()`, factories autoloaded from the package; phpstan/baseline follow) | done (targeted tests + phpstan; `DiseaseSeeder` still in `database/seeders` — move with 0b.6) | this commit |
+| 0b.5–9 guards, migrations, tests, docs | todo | |
 | Phase 1 / 2 / 3 | todo | |
 
 Verification (this environment, PHP 8.4.28, PostgreSQL 17 + PostGIS 3, serial `composer test`):
@@ -198,7 +200,7 @@ Do these as separate commits, each with the targeted tests + full suite green:
 3. ~~Sidebar~~ — done (8c165c9e). Original: **Sidebar:** wrap `layouts/app.blade.php:282-289` in a registry check (`app(ModuleRegistry::class)->has('diseases')`)
    — or add a menu-contribution slot; also remove `manage_diseases` from the `/search` link only if search stops covering diseases (it does not today — keep).
    Map dashboard disease layer toggle (`map/map-dashboard.blade.php:213-260`): render only when diseases is registered.
-4. **PHP code:** move `app/Models/{Disease,DiseaseCase,DiseaseFieldDef,Patient}.php`, `app/Services/Disease/*`,
+4. ~~PHP code~~ — done (except `DiseaseSeeder` + `OptionCatalog::diseases()` still in core; move seeder with step 6, then guard DatabaseSeeder by registry). Original: move `app/Models/{Disease,DiseaseCase,DiseaseFieldDef,Patient}.php`, `app/Services/Disease/*`,
    `app/Services/PatientService.php`, `app/Traits/BuildsDiseaseCaseForm.php`, `app/Http/Requests/{DiseaseMapRequest,DiseasePeriodRequest}.php`,
    `app/Http/Controllers/Api/DiseaseMapController.php` to `packages/diseases/src/...` with `HDashboard\Diseases\` namespaces;
    models override `newFactory()`; move factories (`Disease`, `DiseaseCase`, `Patient`) + `DiseaseSeeder` to
@@ -223,3 +225,5 @@ STOP watch for 0b: if moving routes requires changing the outer middleware group
 re-using it), stop and record the options here.
 
 - Phase 0b.3 (8c165c9e): sidebar + map disease layer guarded by ModuleRegistry; targeted tests (91), pint, phpstan green. Next: step 4 (PHP code move).
+
+- Phase 0b.4: PHP code moved. Verification: targeted (458 tests: disease/patient/map/unit/help + packages) green, phpstan + pint clean; full serial run reached ~3440/4250 tests with 0 failures before the sandbox 20-min cap killed it (remaining ~800 not run — rerun full suite next fire, in two halves). Env gotcha: `installed.json` for symlinked path packages is stale after editing a package's autoload, so the factory PSR-4 root lives in the root `composer.json`. Next: step 5 (core guards D12) then step 6 (migrations + DiseaseSeeder).

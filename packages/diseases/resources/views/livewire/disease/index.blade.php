@@ -1,15 +1,15 @@
 <?php
 
-use App\Models\DiseaseCase;
 use App\Models\Unit;
 use App\Rules\AccessibleUnit;
 use App\Services\AccessService;
-use App\Services\Disease\DiseaseCaseService;
 use App\Support\JalaliDateRange;
 use App\Support\OptionCatalog;
-use App\Traits\BuildsDiseaseCaseForm;
 use App\Traits\ClampsPageSize;
 use App\Traits\PersianNormalizer;
+use HDashboard\Diseases\Models\DiseaseCase;
+use HDashboard\Diseases\Services\Disease\DiseaseCaseService;
+use HDashboard\Diseases\Traits\BuildsDiseaseCaseForm;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -22,8 +22,8 @@ use Morilog\Jalali\Jalalian;
 
 return new class extends Component
 {
-    use ClampsPageSize;
     use BuildsDiseaseCaseForm;
+    use ClampsPageSize;
     use Toast;
     use WithPagination;
 

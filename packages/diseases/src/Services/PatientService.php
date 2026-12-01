@@ -1,12 +1,13 @@
 <?php
 
-namespace App\Services;
+namespace HDashboard\Diseases\Services;
 
-use App\Models\Patient;
 use App\Rules\IranianNationalCode;
+use App\Services\ActivityLogService;
 use App\Support\JalaliDateRange;
 use App\Traits\PersianNormalizer;
 use Closure;
+use HDashboard\Diseases\Models\Patient;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;

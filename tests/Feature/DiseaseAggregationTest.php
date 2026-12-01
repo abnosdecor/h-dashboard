@@ -2,13 +2,13 @@
 
 namespace Tests\Feature;
 
-use App\Models\Disease;
-use App\Models\DiseaseCase;
 use App\Models\Region;
 use App\Models\Unit;
-use App\Services\Disease\DiseaseAggregationService;
 use App\Support\Bbox;
 use App\Support\QuantileBuckets;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Models\DiseaseCase;
+use HDashboard\Diseases\Services\Disease\DiseaseAggregationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;

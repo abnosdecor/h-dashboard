@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\Disease;
-use App\Models\DiseaseFieldDef;
+use HDashboard\Diseases\Models\Disease;
+use HDashboard\Diseases\Models\DiseaseFieldDef;
 use Illuminate\Database\Seeder;
 
 class DiseaseSeeder extends Seeder

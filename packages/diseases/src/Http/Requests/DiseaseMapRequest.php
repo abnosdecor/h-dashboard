@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace HDashboard\Diseases\Http\Requests;
 
 use App\Support\Bbox;
 use Closure;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services\Disease;
+namespace HDashboard\Diseases\Services\Disease;
 
 use App\Models\Unit;
 

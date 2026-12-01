@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Models;
+namespace HDashboard\Diseases\Models;
 
-use Database\Factories\DiseaseFactory;
+use HDashboard\Diseases\Database\Factories\DiseaseFactory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -24,6 +24,11 @@ class Disease extends Model
 {
     /** @use HasFactory<DiseaseFactory> */
     use HasFactory;
+
+    protected static function newFactory(): DiseaseFactory
+    {
+        return DiseaseFactory::new();
+    }
 
     protected $fillable = [
         'name_fa',

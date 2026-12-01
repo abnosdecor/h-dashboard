@@ -48,7 +48,7 @@
             <x-input
                 label="{{ $def->label_fa }}"
                 wire:model="fields.{{ $def->field_key }}"
-                maxlength="{{ \App\Services\Disease\DiseaseFieldValidator::MAX_TEXT_LENGTH }}"
+                maxlength="{{ \HDashboard\Diseases\Services\Disease\DiseaseFieldValidator::MAX_TEXT_LENGTH }}"
                 :required="$def->required"
             />
         @endif

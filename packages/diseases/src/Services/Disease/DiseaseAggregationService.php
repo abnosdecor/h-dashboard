@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services\Disease;
+namespace HDashboard\Diseases\Services\Disease;
 
-use App\Models\DiseaseCase;
 use DateTimeInterface;
+use HDashboard\Diseases\Models\DiseaseCase;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 

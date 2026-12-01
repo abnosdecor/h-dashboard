@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\Disease;
 use App\Models\Unit;
 use App\Services\AccessService;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Diseases\Models\Disease;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;

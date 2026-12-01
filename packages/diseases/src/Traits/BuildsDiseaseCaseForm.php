@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Traits;
+namespace HDashboard\Diseases\Traits;
 
-use App\Models\DiseaseFieldDef;
-use App\Services\Disease\DiseaseFieldValidator;
 use App\Support\JalaliDateRange;
 use Closure;
+use HDashboard\Diseases\Models\DiseaseFieldDef;
+use HDashboard\Diseases\Services\Disease\DiseaseFieldValidator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;

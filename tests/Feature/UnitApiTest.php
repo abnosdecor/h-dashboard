@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\Api\UnitController;
-use App\Models\DiseaseCase;
 use App\Models\Person;
 use App\Models\Ticket;
 use App\Models\Todo;
@@ -13,6 +12,7 @@ use App\Models\UnitType;
 use App\Models\User;
 use App\Services\CacheInvalidationServiceInterface;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Diseases\Models\DiseaseCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;

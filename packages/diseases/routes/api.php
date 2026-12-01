@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Api\DiseaseMapController;
+use HDashboard\Diseases\Http\Controllers\DiseaseMapController;
 use Illuminate\Support\Facades\Route;
 
 // Moved from routes/api.php (issue #1693, Phase 0b.2). Same stack as the

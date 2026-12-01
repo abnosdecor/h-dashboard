@@ -2,9 +2,9 @@
 
 namespace App\Support;
 
-use App\Models\Disease;
 use App\Models\Unit;
 use App\Services\CacheInvalidationServiceInterface;
+use HDashboard\Diseases\Models\Disease;
 
 /**
  * Cached select options for Livewire filter/picker lists (#1761).
