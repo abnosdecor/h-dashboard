@@ -514,7 +514,7 @@ return new class extends Component
         // under `disease_maps`, so this write has to invalidate it explicitly.
         // (If a model event ever starts bumping it, delete this line — not the
         // guard above.)
-        if ($changed) {
+        if ($changed && app(\HDashboard\Core\Modules\ModuleRegistry::class)->has('diseases')) {
             app(\App\Services\CacheInvalidationServiceInterface::class)->increment('disease_maps');
         }
     }

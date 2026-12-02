@@ -7,6 +7,7 @@ use App\Models\Person;
 use App\Models\Ticket;
 use App\Models\Todo;
 use App\Models\Unit;
+use HDashboard\Core\Modules\ModuleRegistry;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -38,12 +39,14 @@ class UnitDeletionService
             // recording unit, `subject_unit_id` the patient's unit); a row
             // matching both must count once, so this is one grouped query, not
             // two counts added together.
-            diseaseCases: DB::table('disease_cases')
-                ->where(function ($q) use ($unit): void {
-                    $q->where('unit_id', $unit->id)
-                        ->orWhere('subject_unit_id', $unit->id);
-                })
-                ->count(),
+            diseaseCases: app(ModuleRegistry::class)->has('diseases')
+                ? DB::table('disease_cases')
+                    ->where(function ($q) use ($unit): void {
+                        $q->where('unit_id', $unit->id)
+                            ->orWhere('subject_unit_id', $unit->id);
+                    })
+                    ->count()
+                : 0,
             // RESTRICT. Only leaf units own a row (unique on unit + year).
             populations: DB::table('unit_populations')
                 ->where('unit_id', $unit->id)

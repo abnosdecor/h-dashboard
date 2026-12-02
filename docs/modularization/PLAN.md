@@ -167,7 +167,8 @@ Commits are on `abnosdecor/h-dashboard` branch `abnos`.
 | 0b.2 routes: disease web + `/api/gis/disease*` routes → `packages/diseases/routes/{web,api}.php` (same middleware stacks, names unchanged), loaded from `bootModule()`; HelpSystemTest reads package routes | done (targeted: 105 tests + phpstan green; full suite not rerun) | `dbbae100` |
 | 0b.3 sidebar + map layer guarded by ModuleRegistry | done | `8c165c9e` |
 | 0b.4 PHP code: models, services, trait, requests, API controller, 3 factories → `packages/diseases` (`HDashboard\Diseases\…`, models `newFactory()`, factories autoloaded from the package; phpstan/baseline follow) | done (targeted tests + phpstan; `DiseaseSeeder` still in `database/seeders` — move with 0b.6) | this commit |
-| 0b.5–9 guards, migrations, tests, docs | todo | |
+| 0b.5 core guards (D12): `UnitDeletionService` counts `disease_cases` only if registered; units view `disease_maps` bump guarded; disease cache-invalidation listeners (incl. Unit→`disease_maps`) moved from `AppServiceProvider` to `DiseasesServiceProvider` | done (targeted 540 tests, phpstan, pint) | this commit |
+| 0b.6–9 migrations (+DiseaseSeeder), tests, docs | todo | |
 | Phase 1 / 2 / 3 | todo | |
 
 Verification (this environment, PHP 8.4.28, PostgreSQL 17 + PostGIS 3, serial `composer test`):
@@ -227,3 +228,5 @@ re-using it), stop and record the options here.
 - Phase 0b.3 (8c165c9e): sidebar + map disease layer guarded by ModuleRegistry; targeted tests (91), pint, phpstan green. Next: step 4 (PHP code move).
 
 - Phase 0b.4: PHP code moved. Verification: targeted (458 tests: disease/patient/map/unit/help + packages) green, phpstan + pint clean; full serial run reached ~3440/4250 tests with 0 failures before the sandbox 20-min cap killed it (remaining ~800 not run — rerun full suite next fire, in two halves). Env gotcha: `installed.json` for symlinked path packages is stale after editing a package's autoload, so the factory PSR-4 root lives in the root `composer.json`. Next: step 5 (core guards D12) then step 6 (migrations + DiseaseSeeder).
+
+- Phase 0b.5 (2026-12-02): core guards done; targeted 540 tests green. Full suite not rerun (0b.4's full run was cut at ~3440/4250 — rerun in two halves when time allows). Next: step 6 (migrations + DiseaseSeeder move, `SourceRoots::migrationRoots()`, D8 uniqueness test).
