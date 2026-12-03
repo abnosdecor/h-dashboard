@@ -48,6 +48,34 @@ final class SourceRoots
     }
 
     /**
+     * Migration roots: `database/migrations` plus every package's `database/migrations`.
+     *
+     * @return list<string>
+     */
+    public static function migrationRoots(): array
+    {
+        return [database_path('migrations'), ...self::packageDirectories('database/migrations')];
+    }
+
+    /**
+     * Every migration file across core and packages.
+     *
+     * @return list<string>
+     */
+    public static function migrationFiles(): array
+    {
+        $files = [];
+
+        foreach (self::migrationRoots() as $root) {
+            foreach (glob($root.'/*.php') ?: [] as $file) {
+                $files[] = $file;
+            }
+        }
+
+        return $files;
+    }
+
+    /**
      * Every file under the given roots, like `File::allFiles()` per root.
      *
      * @param  list<string>  $roots

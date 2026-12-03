@@ -7,9 +7,9 @@ use App\Models\Region;
 use App\Models\Unit;
 use App\Models\UnitPopulation;
 use App\Services\CacheInvalidationServiceInterface;
-use Database\Seeders\DiseaseSeeder;
 use HDashboard\Core\Modules\ModuleManifest;
 use HDashboard\Core\Modules\ModuleServiceProvider;
+use HDashboard\Diseases\Database\Seeders\DiseaseSeeder;
 use HDashboard\Diseases\Models\Disease;
 use HDashboard\Diseases\Models\DiseaseCase;
 use HDashboard\Diseases\Models\DiseaseFieldDef;
@@ -54,6 +54,7 @@ class DiseasesServiceProvider extends ModuleServiceProvider
 
     protected function bootModule(): void
     {
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
         $this->loadModuleViewsFrom(__DIR__.'/../resources/views');
         $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
         $this->loadRoutesFrom(__DIR__.'/../routes/api.php');

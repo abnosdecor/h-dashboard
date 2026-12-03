@@ -1,5 +1,6 @@
 <?php
 
+use Tests\Support\SourceRoots;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -33,7 +34,7 @@ uses(TestCase::class);
 test('no two migrations share a timestamp prefix', function () {
     $prefixes = [];
 
-    foreach (glob(database_path('migrations/*.php')) as $path) {
+    foreach (SourceRoots::migrationFiles() as $path) {
         $prefixes[substr(basename($path), 0, 17)][] = basename($path);
     }
 

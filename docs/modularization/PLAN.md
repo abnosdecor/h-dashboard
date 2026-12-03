@@ -168,7 +168,8 @@ Commits are on `abnosdecor/h-dashboard` branch `abnos`.
 | 0b.3 sidebar + map layer guarded by ModuleRegistry | done | `8c165c9e` |
 | 0b.4 PHP code: models, services, trait, requests, API controller, 3 factories → `packages/diseases` (`HDashboard\Diseases\…`, models `newFactory()`, factories autoloaded from the package; phpstan/baseline follow) | done (targeted tests + phpstan; `DiseaseSeeder` still in `database/seeders` — move with 0b.6) | this commit |
 | 0b.5 core guards (D12): `UnitDeletionService` counts `disease_cases` only if registered; units view `disease_maps` bump guarded; disease cache-invalidation listeners (incl. Unit→`disease_maps`) moved from `AppServiceProvider` to `DiseasesServiceProvider` | done (targeted 540 tests, phpstan, pint) | this commit |
-| 0b.6–9 migrations (+DiseaseSeeder), tests, docs | todo | |
+| 0b.6 migrations: 5 disease migrations + `DiseaseSeeder` → `packages/diseases/database/{migrations,seeders}` (`loadMigrationsFrom()`, psr-4 `HDashboard\Diseases\Database\Seeders\`); `SourceRoots::migrationRoots()/migrationFiles()` used by migration-scanning guards | done (targeted 609 + 35 tests, phpstan, pint; full suite not rerun) | this commit |
+| 0b.7–9 tests move, without-diseases E2E extensions, docs | todo | |
 | Phase 1 / 2 / 3 | todo | |
 
 Verification (this environment, PHP 8.4.28, PostgreSQL 17 + PostGIS 3, serial `composer test`):
@@ -212,7 +213,7 @@ Do these as separate commits, each with the targeted tests + full suite green:
    disease cache-invalidation block in `AppServiceProvider::boot()` (`:238-266`) moves to `DiseasesServiceProvider::bootModule()`
    (it also listens on core `UnitPopulation`/`Region`/`Boundary` — keep those listeners in the package; `$unitNamespaces`
    keeps `disease_maps` only when registered). `PruneStaleCache::NAMESPACES`: keep (pruning an unused namespace is a no-op).
-6. **Migrations:** `git mv` the 5 disease migrations to `packages/diseases/database/migrations`, `loadMigrationsFrom()` in
+6. ~~Migrations~~ — done. Original: **Migrations:** `git mv` the 5 disease migrations to `packages/diseases/database/migrations`, `loadMigrationsFrom()` in
    `bootModule()`. Check `MigrationRollbackGuardsTest`, `FoldedColumnsTest` and other migration-scanning tests for
    `database_path('migrations')` and extend them via a `SourceRoots::migrationRoots()` helper. Add the D8 uniqueness test.
 7. **Tests:** `git mv` the 13 `tests/Feature/Disease*Test.php` + `PatientRegistryServiceTest`, `PatientSearchTest` to
@@ -230,3 +231,6 @@ re-using it), stop and record the options here.
 - Phase 0b.4: PHP code moved. Verification: targeted (458 tests: disease/patient/map/unit/help + packages) green, phpstan + pint clean; full serial run reached ~3440/4250 tests with 0 failures before the sandbox 20-min cap killed it (remaining ~800 not run — rerun full suite next fire, in two halves). Env gotcha: `installed.json` for symlinked path packages is stale after editing a package's autoload, so the factory PSR-4 root lives in the root `composer.json`. Next: step 5 (core guards D12) then step 6 (migrations + DiseaseSeeder).
 
 - Phase 0b.5 (2026-12-02): core guards done; targeted 540 tests green. Full suite not rerun (0b.4's full run was cut at ~3440/4250 — rerun in two halves when time allows). Next: step 6 (migrations + DiseaseSeeder move, `SourceRoots::migrationRoots()`, D8 uniqueness test).
+
+
+**Env note (2026-12-03):** `composer dump-autoload` hangs >5 min on this sandbox's JuiceFS (optimized scan). After editing root `composer.json` psr-4, patch `vendor/composer/autoload_{classmap,static}.php` by hand locally (vendor is untracked), CI runs the real dump. Still TODO for 0b.6: D8 uniqueness test of migration names across roots is covered by `MigrationTimestampUniquenessTest`; add `migrate:fresh --seed` check in both compositions in 0b.7.

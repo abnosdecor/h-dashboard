@@ -1,10 +1,10 @@
 <?php
 
 use App\Support\Backup\TableRegistry;
-use Database\Seeders\DiseaseSeeder;
 use Database\Seeders\PermissionSeeder;
 use HDashboard\Core\Help\HelpSections;
 use HDashboard\Core\Modules\ModuleRegistry;
+use HDashboard\Diseases\Database\Seeders\DiseaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;

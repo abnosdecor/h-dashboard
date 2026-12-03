@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Unit;
 use App\Models\UnitPopulation;
-use Database\Seeders\DiseaseSeeder;
+use HDashboard\Diseases\Database\Seeders\DiseaseSeeder;
 use HDashboard\Diseases\Models\Disease;
 use HDashboard\Diseases\Models\DiseaseCase;
 use HDashboard\Diseases\Models\DiseaseFieldDef;

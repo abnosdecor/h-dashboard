@@ -13,6 +13,7 @@ use Illuminate\Testing\PendingCommand;
 use ReflectionMethod;
 use ReflectionNamedType;
 use RuntimeException;
+use Tests\Support\SourceRoots;
 use Tests\TestCase;
 
 /**
@@ -189,7 +190,7 @@ class MigrationRollbackGuardsTest extends TestCase
     {
         $withChange = [];
 
-        foreach (glob(database_path('migrations/*.php')) as $file) {
+        foreach (SourceRoots::migrationFiles() as $file) {
             if (str_contains(file_get_contents($file), '->change()')) {
                 $withChange[] = basename($file, '.php');
             }
@@ -211,7 +212,7 @@ class MigrationRollbackGuardsTest extends TestCase
     {
         $offenders = [];
 
-        foreach (glob(database_path('migrations/*.php')) as $file) {
+        foreach (SourceRoots::migrationFiles() as $file) {
             $down = $this->downMethod($file);
 
             if ($down['signature'] !== 'void' || $down['returns']) {

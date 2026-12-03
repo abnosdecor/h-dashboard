@@ -52,7 +52,8 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/",
-            "HDashboard\\Diseases\\Database\\Factories\\": "packages/diseases/database/factories/"
+            "HDashboard\\Diseases\\Database\\Factories\\": "packages/diseases/database/factories/",
+            "HDashboard\\Diseases\\Database\\Seeders\\": "packages/diseases/database/seeders/"
         }
     },
     "autoload-dev": {

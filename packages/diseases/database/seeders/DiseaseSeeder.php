@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Seeders;
+namespace HDashboard\Diseases\Database\Seeders;
 
 use HDashboard\Diseases\Models\Disease;
 use HDashboard\Diseases\Models\DiseaseFieldDef;
