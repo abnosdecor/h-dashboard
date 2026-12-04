@@ -169,7 +169,8 @@ Commits are on `abnosdecor/h-dashboard` branch `abnos`.
 | 0b.4 PHP code: models, services, trait, requests, API controller, 3 factories → `packages/diseases` (`HDashboard\Diseases\…`, models `newFactory()`, factories autoloaded from the package; phpstan/baseline follow) | done (targeted tests + phpstan; `DiseaseSeeder` still in `database/seeders` — move with 0b.6) | this commit |
 | 0b.5 core guards (D12): `UnitDeletionService` counts `disease_cases` only if registered; units view `disease_maps` bump guarded; disease cache-invalidation listeners (incl. Unit→`disease_maps`) moved from `AppServiceProvider` to `DiseasesServiceProvider` | done (targeted 540 tests, phpstan, pint) | this commit |
 | 0b.6 migrations: 5 disease migrations + `DiseaseSeeder` → `packages/diseases/database/{migrations,seeders}` (`loadMigrationsFrom()`, psr-4 `HDashboard\Diseases\Database\Seeders\`); `SourceRoots::migrationRoots()/migrationFiles()` used by migration-scanning guards | done (targeted 609 + 35 tests, phpstan, pint; full suite not rerun) | this commit |
-| 0b.7–9 tests move, without-diseases E2E extensions, docs | todo | |
+| 0b.7a tests: 13 disease/patient test files → `packages/diseases/tests` (`git mv`, unchanged) | done (`--testsuite=Packages` 297 passed; full suite not rerun) | this commit |
+| 0b.7b without-diseases extensions (`/disease*` 404, `/api/gis/disease*` 404, no sidebar/map toggle, backup→restore over 28 tables, no schedule entry, `migrate:fresh --seed` both compositions), 0b.8 docs pointers | todo | |
 | Phase 1 / 2 / 3 | todo | |
 
 Verification (this environment, PHP 8.4.28, PostgreSQL 17 + PostGIS 3, serial `composer test`):
@@ -234,3 +235,5 @@ re-using it), stop and record the options here.
 
 
 **Env note (2026-12-03):** `composer dump-autoload` hangs >5 min on this sandbox's JuiceFS (optimized scan). After editing root `composer.json` psr-4, patch `vendor/composer/autoload_{classmap,static}.php` by hand locally (vendor is untracked), CI runs the real dump. Still TODO for 0b.6: D8 uniqueness test of migration names across roots is covered by `MigrationTimestampUniquenessTest`; add `migrate:fresh --seed` check in both compositions in 0b.7.
+
+- 2026-12-04: 0b.7a tests moved (Packages suite 297 green). Next: 0b.7b (extend WithoutDiseasesCompositionTest as listed in step 7), then 0b.8 docs (`docs/agents/features.md` cites `tests/Feature/...` paths), then full suite in two halves.
