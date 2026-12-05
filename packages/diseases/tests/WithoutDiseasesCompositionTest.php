@@ -5,6 +5,7 @@ use Database\Seeders\PermissionSeeder;
 use HDashboard\Core\Help\HelpSections;
 use HDashboard\Core\Modules\ModuleRegistry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Tests\Support\Compositions\WithoutDiseasesTestCase;
@@ -55,4 +56,23 @@ test('the database seeder has no disease reference seeder', function () {
 test('the help registry has no disease section', function () {
     expect(HelpSections::all())->not->toContain('disease')
         ->and(app(ModuleRegistry::class)->helpSections())->toBe([]);
+});
+
+test('no disease route exists in the router', function () {
+    $names = collect(Route::getRoutes()->getRoutes())->map(fn ($r) => $r->getName())->filter();
+
+    expect($names->filter(fn ($n) => str_starts_with($n, 'disease.') || str_starts_with($n, 'api.gis.disease')))
+        ->toBeEmpty();
+});
+
+test('disease web and api URLs answer 404', function (string $uri) {
+    $this->get($uri)->assertNotFound();
+})->with(['/disease', '/disease/create', '/disease/manage', '/disease/patients']);
+
+test('disease api URLs answer 404', function (string $uri) {
+    $this->getJson($uri)->assertNotFound();
+})->with(['/api/gis/diseases', '/api/gis/disease-stats', '/api/gis/disease-map']);
+
+test('the scheduler has no diseases entry', function () {
+    $this->artisan('schedule:list')->doesntExpectOutputToContain('disease')->assertSuccessful();
 });
