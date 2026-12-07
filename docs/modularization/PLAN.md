@@ -170,7 +170,7 @@ Commits are on `abnosdecor/h-dashboard` branch `abnos`.
 | 0b.5 core guards (D12): `UnitDeletionService` counts `disease_cases` only if registered; units view `disease_maps` bump guarded; disease cache-invalidation listeners (incl. Unit→`disease_maps`) moved from `AppServiceProvider` to `DiseasesServiceProvider` | done (targeted 540 tests, phpstan, pint) | this commit |
 | 0b.6 migrations: 5 disease migrations + `DiseaseSeeder` → `packages/diseases/database/{migrations,seeders}` (`loadMigrationsFrom()`, psr-4 `HDashboard\Diseases\Database\Seeders\`); `SourceRoots::migrationRoots()/migrationFiles()` used by migration-scanning guards | done (targeted 609 + 35 tests, phpstan, pint; full suite not rerun) | this commit |
 | 0b.7a tests: 13 disease/patient test files → `packages/diseases/tests` (`git mv`, unchanged) | done (`--testsuite=Packages` 297 passed; full suite not rerun) | this commit |
-| 0b.7b without-diseases tests: no disease routes in router, `/disease*` + `/api/gis/disease*` 404, no schedule entry (WithoutDiseasesCompositionTest 15 passed). Sidebar/map toggle render test, backup→restore round trip, `migrate:fresh --seed` both compositions still todo | partial | this commit |
+| 0b.7b without-diseases tests: no disease routes in router, `/disease*` + `/api/gis/disease*` 404, no schedule entry (WithoutDiseasesCompositionTest 15 passed). Sidebar render test without diseases done (2026-12-07). Backup→restore round trip, `migrate:fresh --seed` both compositions still todo | partial | this commit |
 | 0b.8 docs pointers: `AGENTS.md` package note, `features.md` + `api-auth.md` patient-service paths | done (docs only, no code change) | this commit |
 | Phase 1 / 2 / 3 | todo | |
 
@@ -242,3 +242,5 @@ re-using it), stop and record the options here.
 - 2026-12-05: 0b.7b partial (routes/api/schedule 404 tests). Next: remaining 0b.7b items (sidebar render, backup round trip, migrate:fresh both compositions), 0b.8 docs, then full suite in two halves, then Phase 1 (hardware).
 
 - 2026-12-06: 0b.8 docs done (docs-only commit; no tests needed). Next: remaining 0b.7b items (sidebar/map-toggle render test without diseases, backup→restore round trip, `migrate:fresh --seed` both compositions), move `OptionCatalog::diseases()` into the package, then full suite in two halves, then Phase 1 (hardware).
+
+- 2026-12-07: 0b.7b sidebar test added (no disease menu even for a `manage_diseases` holder; WithoutDiseasesCompositionTest 16 passed). Next: backup→restore round trip + `migrate:fresh --seed` both compositions, move `OptionCatalog::diseases()` into the package, full suite in two halves, then Phase 1 (hardware).

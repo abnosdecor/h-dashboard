@@ -1,11 +1,16 @@
 <?php
 
+use App\Models\Person;
+use App\Models\Unit;
+use App\Models\User;
 use App\Support\Backup\TableRegistry;
 use Database\Seeders\PermissionSeeder;
 use HDashboard\Core\Help\HelpSections;
 use HDashboard\Core\Modules\ModuleRegistry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Tests\Support\Compositions\WithoutDiseasesTestCase;
@@ -75,4 +80,28 @@ test('disease api URLs answer 404', function (string $uri) {
 
 test('the scheduler has no diseases entry', function () {
     $this->artisan('schedule:list')->doesntExpectOutputToContain('disease')->assertSuccessful();
+});
+
+test('the sidebar has no disease section even for a holder of manage_diseases', function () {
+    $this->seed(PermissionSeeder::class);
+    // The permission is not seeded without the module; create it to prove the
+    // menu is gated by the registry and not only by the permission.
+    Permission::findOrCreate('manage_diseases', 'web');
+    Permission::findOrCreate('map', 'web');
+
+    $unit = Unit::factory()->create();
+    $person = Person::factory()->create(['u_id' => $unit->id]);
+    $user = User::factory()->create(['n_code' => $person->n_code]);
+    $user->givePermissionTo(['manage_diseases', 'map']);
+    $user->units()->attach($unit->id, ['role' => 'staff', 'is_primary' => true]);
+
+    $this->actingAs($user)->withoutVite();
+    Session::put('current_unit_id', $unit->id);
+    Session::put('current_unit_name', 'واحد تست');
+
+    $html = Blade::render('<x-layouts.app>محتوا</x-layouts.app>');
+
+    expect($html)->toContain('href="/maps/unit"')
+        ->not->toContain('href="/disease')
+        ->not->toContain('بیماری‌ها');
 });
