@@ -3,13 +3,17 @@
 use App\Models\Person;
 use App\Models\Unit;
 use App\Models\User;
+use App\Services\Backup\BackupService;
+use App\Services\Backup\RestoreService;
 use App\Support\Backup\TableRegistry;
 use Database\Seeders\PermissionSeeder;
 use HDashboard\Core\Help\HelpSections;
 use HDashboard\Core\Modules\ModuleRegistry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Session;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -104,4 +108,24 @@ test('the sidebar has no disease section even for a holder of manage_diseases', 
     expect($html)->toContain('href="/maps/unit"')
         ->not->toContain('href="/disease')
         ->not->toContain('بیماری‌ها');
+});
+
+test('the disease tables are physically absent from the schema', function () {
+    foreach (['diseases', 'disease_cases', 'disease_field_defs', 'patients'] as $table) {
+        expect(Schema::hasTable($table))->toBeFalse("{$table} must not be migrated without the module.");
+    }
+});
+
+test('a full backup and restore round trip works over the 28 core tables', function () {
+    $unit = Unit::factory()->create();
+    $person = Person::factory()->create(['n_code' => '1234567890', 'u_id' => $unit->id]);
+    User::factory()->create(['id' => 1001, 'n_code' => $person->n_code]);
+
+    $archive = app(BackupService::class)->exportAll();
+    $result = app(RestoreService::class)->restoreArchive($archive->path);
+
+    expect($result->full)->toBeTrue()
+        ->and($result->tables)->toHaveCount(28)
+        ->and(DB::table('units')->where('id', $unit->id)->count())->toBe(1)
+        ->and(DB::table('users')->where('id', 1001)->where('n_code', '1234567890')->count())->toBe(1);
 });
