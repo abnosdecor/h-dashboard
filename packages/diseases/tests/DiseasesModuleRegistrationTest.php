@@ -6,6 +6,7 @@ use HDashboard\Core\Help\HelpSections;
 use HDashboard\Core\Modules\ModuleRegistry;
 use HDashboard\Diseases\Database\Seeders\DiseaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
@@ -42,4 +43,14 @@ test('the help registry lists the disease section', function () {
     expect(app(ModuleRegistry::class)->helpSections())->toBe(['disease'])
         ->and(HelpSections::all())->toContain('disease')
         ->and(config('help.sections'))->not->toContain('disease');
+});
+
+test('the registered seeders seed the disease catalog and the permission', function () {
+    $this->seed(PermissionSeeder::class);
+    foreach (app(ModuleRegistry::class)->seeders() as $seeder) {
+        $this->seed($seeder);
+    }
+
+    expect(Permission::query()->where('name', 'manage_diseases')->exists())->toBeTrue()
+        ->and(DB::table('diseases')->count())->toBeGreaterThan(0);
 });

@@ -129,3 +129,15 @@ test('a full backup and restore round trip works over the 28 core tables', funct
         ->and(DB::table('units')->where('id', $unit->id)->count())->toBe(1)
         ->and(DB::table('users')->where('id', 1001)->where('n_code', '1234567890')->count())->toBe(1);
 });
+
+test('every registered seeder runs without the module and seeds no disease data', function () {
+    expect(app(ModuleRegistry::class)->seeders())->not->toContain('HDashboard\Diseases\Database\Seeders\DiseaseSeeder');
+
+    $this->seed(PermissionSeeder::class);
+    foreach (app(ModuleRegistry::class)->seeders() as $seeder) {
+        $this->seed($seeder);
+    }
+
+    expect(Permission::query()->where('name', 'manage_diseases')->exists())->toBeFalse()
+        ->and(Schema::hasTable('diseases'))->toBeFalse();
+});
