@@ -9,6 +9,7 @@ use App\Traits\ClampsPageSize;
 use App\Traits\PersianNormalizer;
 use HDashboard\Diseases\Models\DiseaseCase;
 use HDashboard\Diseases\Services\Disease\DiseaseCaseService;
+use HDashboard\Diseases\Support\DiseaseOptions;
 use HDashboard\Diseases\Traits\BuildsDiseaseCaseForm;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -351,7 +352,7 @@ return new class extends Component
      */
     public function diseaseOptions(): array
     {
-        return OptionCatalog::diseases(false);
+        return DiseaseOptions::all(false);
     }
 
     /**

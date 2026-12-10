@@ -4,12 +4,12 @@ use App\Models\Unit;
 use App\Rules\AccessibleUnit;
 use App\Services\AccessService;
 use App\Support\JalaliDateRange;
-use App\Support\OptionCatalog;
 use App\Traits\PersianNormalizer;
 use HDashboard\Diseases\Models\DiseaseCase;
 use HDashboard\Diseases\Models\Patient;
 use HDashboard\Diseases\Services\Disease\DiseaseCaseService;
 use HDashboard\Diseases\Services\PatientService;
+use HDashboard\Diseases\Support\DiseaseOptions;
 use HDashboard\Diseases\Traits\BuildsDiseaseCaseForm;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -189,7 +189,7 @@ return new class extends Component
      */
     public function diseaseOptions(): array
     {
-        return OptionCatalog::diseases(true);
+        return DiseaseOptions::all(true);
     }
 
     /**
