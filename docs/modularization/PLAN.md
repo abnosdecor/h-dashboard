@@ -128,6 +128,27 @@ Diseases surface still owned by core code (to be handled in 0a/0b):
     `migrate:fresh --seed` green in both compositions; migration-basename uniqueness test.
 
 ### Phase 1 — hardware/IT (hardware + zabbix + maintenance), D3 degrade.
+
+**Inventory (2026-12-12, read-only survey of `abnos`):**
+- Web routes: `routes/web.php:27-36` (`manage_hardware`: `/hardware`, `/hardware/import`, `/hardware/export`, `/maintenance`) and `:139-141` (`/it/zabbix-devices`, `manage_zabbix`, nested inside the `it` group — keep the same outer stack).
+- API routes: `routes/api.php:91-95` (`/zabbix/traffic`, `/zabbix/multi-latest`, `ability:traffic:read`), `:97-120` (`/hardware*` + audits, abilities `hardware:read|write`), and `:280-282` GIS `/api/gis/hardware` (lives in `GisController`, shared with persons/tickets → decide: move the single action into a hardware controller registered in the same gis group).
+- Views: `livewire/hardware/*` (8 files incl. import-hardware), `livewire/maintenance/index`, `livewire/it/zabbix-devices`; help `hardware`, `hardware-import`, `maintenance`, `zabbix-devices` (already module-contributable via the help registry; `config/help.php:24-46` lists them).
+- Core views that mention the module (need registry guards / D3 degrade): `layouts/app` (sidebar), `dashboard`, `it/networks`, `it/wireless`, `it/multi-gauge`, `kargozini/person`, `map/map-dashboard`, `units/index`, `users/index`, help `networks|permissions|roles`.
+- PHP: models `Hardware, HardwareAudit, MaintenanceSchedule, ZabbixDevice, ZabbixSyncLog`; controllers `Hardware*`, `Traffic`, `MultiLatestValue`; `Exports/Hardware*`, `Imports/HardwareImport`, `Jobs/{ImportHardware,SyncZabbix}Job`, `Observers/HardwareAuditObserver`, `Services/{HardwareAuditScope,HardwareBulkAuditWriter,ZabbixService,Zabbix/*}`, `Support/{HardwareAuditChange,HardwareFilters,HardwareRules}`, `Traits/HardwareIndexHelpers`, commands `GenerateDueMaintenance` (`maintenance:generate-due`, scheduled `bootstrap/app.php:47`) and `SyncZabbix`; seeders `HardwareSeeder`, `HardwareHistorySeeder` (+ `data/`); `services.zabbix` config.
+- Core cross-references to degrade (D3): `UnitDeletionService` (counts hardware via persons), `PersonController` (refuses person delete / n_code change when hardware exists — guard by registry), `GisController::hardware`, `AppServiceProvider` (observer + Zabbix client bindings + backup table list `:55-57`), `User::abilities` (`hardware:*`), `PermissionSeeder` (`manage_hardware`, `manage_zabbix`), `RestoreService` comment only.
+- Migrations (14): hardwares (+indexes, trgm), hardware_audits (+gin, histories migration, bulk-delete normalise), maintenance_schedules (+unit index), zabbix_devices, zabbix_sync_logs (+drop column). `unit_id`/`n_code` reference core tables without FK → package migrations load after core by timestamp; keep basenames (uniqueness test exists).
+- ~108 test files reference these areas.
+
+**Move order (same pattern as diseases; each step = commit + targeted tests, full suite at the end of the phase):**
+1. Manifest + skeleton: `packages/hardware` (`HDashboard\Hardware\`), provider with `ModuleRegistry` manifest, `Livewire::addLocation`, view location, phpstan/composer/autoload entries; no code moved.
+2. Views (livewire + help) → package.
+3. Routes (web, api, zabbix nested in `it` group, gis hardware action) → package; update `HelpSystemTest`/`SidebarPermissionsTest` handling.
+4. Sidebar + core views guarded by registry (`app`, dashboard, networks/wireless/multi-gauge, map dashboard, units/users/person).
+5. PHP move (models, controllers, exports/imports, jobs, services, support, observer, commands + schedule contribution, seeders).
+6. Core guards: `UnitDeletionService`, `PersonController`, backup table list, `User::abilities`, permission seeding.
+7. Migrations move; migration-basename uniqueness + `migrate:fresh --seed` both compositions.
+8. Tests move + without-hardware composition tests (404s, no sidebar, no schedule, backup/restore over reduced set); docs.
+Risk: zabbix traffic/networks/wireless views are tied to the network/map features — if they cannot degrade without core behaviour changes, split `zabbix` into its own package (hardware stays + maintenance) and record the decision rather than stopping.
 ### Phase 2 — tickets + todos (D2), maps (D4), reports. HR stays core (D1).
 ### Phase 3 — cleanup: contributor registries (D12), root `app/` = core glue only, docs (`docs/agents/*`, install guide: composing a deployment).
 
@@ -248,3 +269,5 @@ re-using it), stop and record the options here.
 - 2026-12-10: `OptionCatalog::diseases()` moved to `HDashboard\Diseases\Support\DiseaseOptions::all()` (core no longer imports a module class). Targeted (disease CRUD + routes 63, guard/visibility 18), phpstan, pint green. Env: sandbox rebuilt (apt php8.4 + postgresql-17-postgis-3, role `h_dashboard` pw from `.env.testing`, db `h_dashboard_test`); run `vendor/bin/pest`, not phpunit. Running whole `--testsuite=Packages` in one process fails (255) because WithoutDiseases composition shares the process — run files separately. Next: full suite in two halves, then Phase 1 (hardware).
 
 - 2026-12-11: **Phase 0b closed.** Full verification at `efc729bf` (serial, split in chunks): Unit + Feature (284 top-level + 15 nested files) + package tests run file-by-file = **4260 passed, 1 skipped, 0 failed**; `phpstan` OK, pint clean. Next up: **Phase 1 (hardware/IT)** — start by reading the Phase 1 section, inventory hardware/zabbix/maintenance routes, views, models, migrations and cross-module references (D3 degrade), and record the move order here before moving code (small commits, same pattern as diseases: manifest + skeleton → views → routes → sidebar → PHP → migrations → tests).
+
+- 2026-12-12: Phase 1 inventory + move order recorded (docs only; no code changed, no tests needed). Next up: Phase 1 step 1 — `packages/hardware` manifest + skeleton.
