@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2d4723832d501b55ae43d4aef55a9261",
+    "content-hash": "0d5b1e939fcbe8e816556d155e612d9c",
     "packages": [
         {
             "name": "beberlei/assert",
@@ -1493,6 +1493,39 @@
                 "proprietary"
             ],
             "description": "h-dashboard diseases module: disease registry, patients, disease cases and the disease map layer (issue #1693 pilot).",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "h-dashboard/hardware",
+            "version": "0.1.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/hardware"
+            },
+            "require": {
+                "h-dashboard/core": "0.1.*",
+                "php": "^8.4.1"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "HDashboard\\Hardware\\HardwareServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "HDashboard\\Hardware\\": "src/"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "h-dashboard hardware/IT module: hardware inventory, maintenance schedules and Zabbix integration (issue #1693, Phase 1).",
             "transport-options": {
                 "symlink": true,
                 "relative": true

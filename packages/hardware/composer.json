@@ -1,0 +1,23 @@
+{
+    "name": "h-dashboard/hardware",
+    "description": "h-dashboard hardware/IT module: hardware inventory, maintenance schedules and Zabbix integration (issue #1693, Phase 1).",
+    "type": "library",
+    "version": "0.1.0",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.4.1",
+        "h-dashboard/core": "0.1.*"
+    },
+    "autoload": {
+        "psr-4": {
+            "HDashboard\\Hardware\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "HDashboard\\Hardware\\HardwareServiceProvider"
+            ]
+        }
+    }
+}

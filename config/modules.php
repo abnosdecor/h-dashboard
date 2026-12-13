@@ -17,5 +17,6 @@
 return [
 
     'diseases' => (bool) env('HD_MODULE_DISEASES', true),
+    'hardware' => (bool) env('HD_MODULE_HARDWARE', true),
 
 ];
