@@ -15,6 +15,7 @@ parameters:
         - packages/diseases/database
         - packages/diseases/resources/views/livewire
         - packages/hardware/src
+        - packages/hardware/resources/views/livewire
     excludePaths:
         - vendor
         - node_modules (?)

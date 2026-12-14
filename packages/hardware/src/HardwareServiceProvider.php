@@ -8,8 +8,9 @@ use HDashboard\Core\Modules\ModuleServiceProvider;
 /**
  * The hardware/IT module (issue #1693, Phase 1: hardware + maintenance + zabbix).
  *
- * Step 1 (skeleton): the module registers itself and its view/Livewire
- * location, but no code, route, table or menu item has moved yet. Each later
+ * Step 2: the module's Livewire views and help content live here and its help
+ * sections are contributed through the manifest; no route, table, PHP class or
+ * menu item has moved yet. Each later
  * step adds its contribution to the manifest as it moves (docs/modularization/PLAN.md).
  */
 class HardwareServiceProvider extends ModuleServiceProvider
@@ -18,7 +19,15 @@ class HardwareServiceProvider extends ModuleServiceProvider
 
     public function manifest(): ModuleManifest
     {
-        return new ModuleManifest(name: self::NAME);
+        return new ModuleManifest(
+            name: self::NAME,
+            helpSections: [
+                'hardware',
+                'hardware-import',
+                'maintenance',
+                'zabbix-devices',
+            ],
+        );
     }
 
     protected function bootModule(): void

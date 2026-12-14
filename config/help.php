@@ -21,8 +21,6 @@ return [
     */
     'sections' => [
         'dashboard',
-        'hardware',
-        'hardware-import',
         'persons-import',
         'personnel',
         'units',
@@ -41,9 +39,7 @@ return [
         'search',
         'profile',
         'hr-dashboard',
-        'maintenance',
         'org-chart',
-        'zabbix-devices',
         'select-context',
         'change-password',
     ],

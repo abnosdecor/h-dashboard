@@ -312,7 +312,7 @@ test('the mutator permission matches the page gate permission', function () {
         'resources/views/livewire/roles/index.blade.php' => 'manage_roles',
         'resources/views/livewire/permissions/index.blade.php' => 'manage_roles',
         'resources/views/livewire/tools/tools.blade.php' => 'manage_users',
-        'resources/views/livewire/hardware/index.blade.php' => 'manage_hardware',
+        'packages/hardware/resources/views/livewire/hardware/index.blade.php' => 'manage_hardware',
         'resources/views/livewire/units/index.blade.php' => 'organization',
         'resources/views/livewire/units/map.blade.php' => 'organization',
         'resources/views/livewire/kargozini/estekhdam.blade.php' => 'kargozini',
@@ -344,7 +344,7 @@ test('AuthorizationException is not swallowed by the delete handlers', function 
     foreach ([
         'resources/views/livewire/roles/index.blade.php',
         'resources/views/livewire/permissions/index.blade.php',
-        'resources/views/livewire/hardware/index.blade.php',
+        'packages/hardware/resources/views/livewire/hardware/index.blade.php',
         'resources/views/livewire/kargozini/estekhdam.blade.php',
         'resources/views/livewire/kargozini/tahsil.blade.php',
         'resources/views/livewire/kargozini/semat.blade.php',
