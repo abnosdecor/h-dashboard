@@ -1,11 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\GisController;
-use App\Http\Controllers\Api\HardwareAuditController;
-use App\Http\Controllers\Api\HardwareController;
 use App\Http\Controllers\Api\HrAnalyticsController;
 use App\Http\Controllers\Api\HrStatsController;
-use App\Http\Controllers\Api\MultiLatestValueController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OrgChartController;
 use App\Http\Controllers\Api\PersonController;
@@ -13,7 +10,6 @@ use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\TicketCommentController;
 use App\Http\Controllers\Api\TicketController;
 use App\Http\Controllers\Api\TodoController;
-use App\Http\Controllers\Api\TrafficController;
 use App\Http\Controllers\Api\UnitController;
 use App\Http\Controllers\TicketAttachmentController;
 use App\Models\User;
@@ -85,37 +81,6 @@ Route::middleware(['auth:sanctum', 'throttle:api-user'])->group(function () {
             Route::post('/units', [UnitController::class, 'store']);
             Route::put('/units/{unit}', [UnitController::class, 'update']);
             Route::delete('/units/{unit}', [UnitController::class, 'destroy']);
-        });
-    });
-
-    // Zabbix / Traffic API routes — ability:traffic:read (Issue #690)
-    Route::middleware(['ability:traffic:read', 'role_or_permission:map|bw'])->group(function () {
-        Route::get('/zabbix/traffic', [TrafficController::class, 'index']);
-        Route::get('/zabbix/multi-latest', [MultiLatestValueController::class, 'index']);
-    });
-
-    // Hardware API routes — ability:hardware:read (Issue #690)
-    Route::prefix('hardware')->middleware(['ability:hardware:read', 'role_or_permission:manage_hardware'])->group(function () {
-        Route::get('/', [HardwareController::class, 'index']);
-        Route::get('/stats', [HardwareController::class, 'stats']);
-        Route::get('/{hardware}', [HardwareController::class, 'show']);
-
-        Route::middleware(['abilities:hardware:write', 'role_or_permission:manage_hardware'])->group(function () {
-            Route::post('/', [HardwareController::class, 'store']);
-            Route::match(['put', 'patch'], '/{hardware}', [HardwareController::class, 'update']);
-            Route::delete('/{hardware}', [HardwareController::class, 'destroy']);
-            Route::post('/bulk-mark', [HardwareController::class, 'bulkMark']);
-            Route::post('/bulk-delete', [HardwareController::class, 'bulkDelete']);
-        });
-
-        // Hardware Audit Trail
-        Route::get('/{hardware}/audits', [HardwareAuditController::class, 'index']);
-        Route::get('/{hardware}/audits/export', [HardwareAuditController::class, 'export']);
-        Route::get('/{hardware}/audits/{audit}', [HardwareAuditController::class, 'show']);
-
-        Route::middleware(['abilities:hardware:write', 'role_or_permission:manage_hardware'])->group(function () {
-            Route::post('/{hardware}/audits/{audit}/rollback', [HardwareAuditController::class, 'rollback']);
-            Route::post('/audits/{audit}/restore-record', [HardwareAuditController::class, 'restoreRecord']);
         });
     });
 

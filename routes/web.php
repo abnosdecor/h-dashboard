@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Api\HardwareExportController;
 use App\Http\Controllers\Api\PersonsExportController;
 use App\Http\Controllers\Api\UnitsExportController;
 use App\Http\Controllers\BackupController;
@@ -23,17 +22,6 @@ Route::livewire('/login', 'auth.login')->name('login');
 Route::post('/csp-report', CspReportController::class)
     ->middleware('throttle:60,1')
     ->name('csp.report');
-
-// Hardware routes — require authentication and manage_hardware permission
-// (Issue #216: guests must NOT see sensitive hardware data)
-Route::middleware(['auth', 'role_or_permission:manage_hardware'])->group(function () {
-    Route::livewire('/hardware', 'hardware.index');
-    Route::livewire('/hardware/import', 'hardware.import-hardware.import-hardware')->name('hardware.import');
-    Route::get('/hardware/export', [HardwareExportController::class, 'export'])
-        ->middleware('throttle:web-downloads')
-        ->name('hardware.export');
-    Route::livewire('/maintenance', 'maintenance.index')->name('maintenance.index');
-});
 
 // Volt::route('/login', 'auth.login')->name('login');
 // Route::livewire('/register', 'auth.register')->name('register');
@@ -133,12 +121,6 @@ Route::middleware('auth')->group(function () {
         Route::middleware('role_or_permission:map|bw')->group(function () {
             Route::livewire('/it/wireless', 'it/wireless');
             Route::livewire('/it/networks', 'it/networks');
-        });
-
-        // مدیریت دستگاه‌های مانیتورینگ زبیکس (Issue #698) — مشاهده صفحات
-        // شبکه/بی‌سیم همچنان پشت `map` است؛ مدیریت فقط برای دارندگان manage_zabbix.
-        Route::middleware('role_or_permission:manage_zabbix')->group(function () {
-            Route::livewire('/it/zabbix-devices', 'it/zabbix-devices')->name('it.zabbix-devices');
         });
 
         Route::middleware('role_or_permission:calendar')->group(function () {
