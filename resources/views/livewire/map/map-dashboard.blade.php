@@ -1,7 +1,8 @@
 <?php
 use App\Models\Ticket;
-use Livewire\Component;
 use Livewire\Attributes\Url;
+use Livewire\Component;
+
 return new class extends Component
 {
     #[Url(as: 'bbox')]
@@ -192,6 +193,7 @@ return new class extends Component
                  `map`-only viewer would get a 403, and `apiFetch()`'s 403
                  latch (#1532) is page-terminal — the whole map would stop
                  loading. So the button is not rendered at all. --}}
+            @if (app(\HDashboard\Core\Modules\ModuleRegistry::class)->has('hardware'))
             @can('manage_hardware')
             <button type="button"
                    class="btn btn-xs btn-ghost gap-1"
@@ -200,6 +202,7 @@ return new class extends Component
                 <i class="fa fa-desktop"></i> سخت‌افزار
             </button>
             @endcan
+            @endif
             {{-- #1743: same reasoning — `/api/gis/tickets` now mirrors the
                  `/api/tickets` gate. --}}
             @canany(['view_assigned_tickets', 'view_all_tickets'])

@@ -1,0 +1,48 @@
+<?php
+
+use App\Models\Person;
+use App\Models\Unit;
+use App\Models\User;
+use Database\Seeders\PermissionSeeder;
+use HDashboard\Core\Modules\ModuleRegistry;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Session;
+use Spatie\Permission\Models\Permission;
+use Tests\Support\Compositions\WithoutHardwareTestCase;
+
+uses(WithoutHardwareTestCase::class, RefreshDatabase::class);
+
+/*
+ * Issue #1693, Phase 1: a deployment without the hardware module registers none
+ * of its menu entries, even for a user holding the module's permissions.
+ */
+
+test('the hardware module is not registered', function () {
+    expect(app(ModuleRegistry::class)->has('hardware'))->toBeFalse()
+        ->and(app(ModuleRegistry::class)->has('app'))->toBeTrue();
+});
+
+test('the sidebar has no hardware or zabbix entries even for permission holders', function () {
+    $this->seed(PermissionSeeder::class);
+    foreach (['manage_hardware', 'manage_zabbix', 'map'] as $name) {
+        Permission::findOrCreate($name, 'web');
+    }
+
+    $unit = Unit::factory()->create();
+    $person = Person::factory()->create(['u_id' => $unit->id]);
+    $user = User::factory()->create(['n_code' => $person->n_code]);
+    $user->givePermissionTo(['manage_hardware', 'manage_zabbix', 'map']);
+    $user->units()->attach($unit->id, ['role' => 'staff', 'is_primary' => true]);
+
+    $this->actingAs($user)->withoutVite();
+    Session::put('current_unit_id', $unit->id);
+    Session::put('current_unit_name', 'واحد تست');
+
+    $html = Blade::render('<x-layouts.app>محتوا</x-layouts.app>');
+
+    expect($html)->toContain('href="/maps/unit"')
+        ->not->toContain('href="/hardware')
+        ->not->toContain('href="/maintenance')
+        ->not->toContain('href="/it/zabbix-devices');
+});

@@ -316,9 +316,11 @@
                     <x-menu-item title="شبکه‌ها" icon="o-globe-alt" link="/it/networks" wire:navigate />
                     <x-menu-item title="وایرلس‌ها" icon="o-signal" link="/it/wireless" wire:navigate />
                     @endcanany
+                    @if (app(\HDashboard\Core\Modules\ModuleRegistry::class)->has('hardware'))
                     @can('manage_zabbix')
                     <x-menu-item title="مدیریت دستگاه‌های زبیکس" icon="o-server-stack" link="/it/zabbix-devices" wire:navigate />
                     @endcan
+                    @endif
                     {{-- `op-cache` gate: /op route only exists when app()->isLocal() (routes/web.php). --}}
                     @can('op-cache')
                     @if (app()->isLocal())
@@ -341,12 +343,14 @@
 
                 {{-- سخت‌افزار — /hardware و /maintenance هر دو پشت `manage_hardware`؛
                      قبلاً داخل گروه IT بودند و دارندگان manage_hardware بدون `bw` آن‌ها را نمی‌دیدند. --}}
+                @if (app(\HDashboard\Core\Modules\ModuleRegistry::class)->has('hardware'))
                 @can('manage_hardware')
                 <x-menu-sub title="سخت‌افزار" icon="o-cpu-chip">
                     <x-menu-item title="شناسنامه سخت افزار" icon="o-cpu-chip" link="/hardware" wire:navigate />
                     <x-menu-item title="زمانبندی تعمیرات" icon="o-wrench-screwdriver" link="/maintenance" wire:navigate />
                 </x-menu-sub>
                 @endcan
+                @endif
 
                 {{-- گزارش‌ها — روت‌ها پشت `manage_personnel` هستند؛ «گزارش فعالیت»
                      جدا پشت `manage_users` است، پس گروه برای هر دو باز می‌شود. --}}
