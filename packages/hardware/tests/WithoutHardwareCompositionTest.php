@@ -7,6 +7,7 @@ use Database\Seeders\PermissionSeeder;
 use HDashboard\Core\Modules\ModuleRegistry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use Spatie\Permission\Models\Permission;
 use Tests\Support\Compositions\WithoutHardwareTestCase;
@@ -45,4 +46,20 @@ test('the sidebar has no hardware or zabbix entries even for permission holders'
         ->not->toContain('href="/hardware')
         ->not->toContain('href="/maintenance')
         ->not->toContain('href="/it/zabbix-devices');
+});
+
+test('the dashboard shows no zabbix sync banner without the hardware module', function () {
+    $this->seed(PermissionSeeder::class);
+
+    $unit = Unit::factory()->create();
+    $person = Person::factory()->create(['u_id' => $unit->id]);
+    $user = User::factory()->create(['n_code' => $person->n_code]);
+    $user->units()->attach($unit->id, ['role' => 'staff', 'is_primary' => true]);
+
+    DB::table('zabbix_sync_logs')->insert(['success' => true, 'ran_at' => now()]);
+
+    $this->actingAs($user)->withoutVite();
+    Session::put('current_unit_id', $unit->id);
+
+    $this->get('/dashboard')->assertOk()->assertDontSee('sync زیبکس');
 });

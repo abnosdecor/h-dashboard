@@ -344,7 +344,10 @@ return new class extends Component
      */
     public function getZabbixSyncStatusProperty(): array
     {
-        $latest = DB::table('zabbix_sync_logs')->orderByDesc('id')->first();
+        // Without the hardware module the zabbix tables may not exist.
+        $latest = app(\HDashboard\Core\Modules\ModuleRegistry::class)->has('hardware')
+            ? DB::table('zabbix_sync_logs')->orderByDesc('id')->first()
+            : null;
 
         if ($latest === null) {
             return ['state' => 'unknown', 'time' => '', 'cache' => false];
