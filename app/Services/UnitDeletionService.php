@@ -57,9 +57,12 @@ class UnitDeletionService
             // unit leaves the rows intact and makes them unreachable from every
             // scope, because `applyOrgScope()` matches `persons.u_id` and that
             // has just been set to NULL.
-            hardware: Hardware::query()
-                ->whereHas('person', fn ($q) => $q->where('u_id', $unit->id))
-                ->count(),
+            // 0 when the hardware module is not installed (D12).
+            hardware: app(ModuleRegistry::class)->has('hardware')
+                ? Hardware::query()
+                    ->whereHas('person', fn ($q) => $q->where('u_id', $unit->id))
+                    ->count()
+                : 0,
             // SET NULL. #838 and #917 spent two issues deciding who owns a
             // null-unit todo; a delete must not manufacture more of them.
             todos: Todo::query()->where('unit_id', $unit->id)->count(),

@@ -1,8 +1,10 @@
 <?php
 
+use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Models\User;
+use App\Services\UnitDeletionService;
 use Database\Seeders\PermissionSeeder;
 use HDashboard\Core\Modules\ModuleRegistry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -62,4 +64,12 @@ test('the dashboard shows no zabbix sync banner without the hardware module', fu
     Session::put('current_unit_id', $unit->id);
 
     $this->get('/dashboard')->assertOk()->assertDontSee('sync زیبکس');
+});
+
+test('unit deletion impact counts no hardware without the hardware module', function () {
+    $unit = Unit::factory()->create();
+    $person = Person::factory()->create(['u_id' => $unit->id]);
+    Hardware::factory()->create(['n_code' => $person->n_code]);
+
+    expect(app(UnitDeletionService::class)->impact($unit)->hardware)->toBe(0);
 });
