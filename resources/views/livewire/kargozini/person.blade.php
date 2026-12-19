@@ -169,7 +169,8 @@ return new class extends Component
         // #959: hardwares.n_code has no FK, so deleting the person would
         // silently orphan every hardware row it owns (invisible to every
         // unit, uneditable by anyone). Refuse while any hardware exists.
-        if (Hardware::where('n_code', $person->n_code)->exists()) {
+        if (app(\HDashboard\Core\Modules\ModuleRegistry::class)->has('hardware')
+            && Hardware::where('n_code', $person->n_code)->exists()) {
             $this->error('امکان حذف وجود ندارد زیرا برای این پرسنل سخت‌افزار ثبت شده است.', position: 'toast-bottom');
 
             return;
