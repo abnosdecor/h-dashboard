@@ -50,7 +50,9 @@ class MapDashboardLivewireTest extends TestCase
         Livewire::test('map.map-dashboard')
             ->assertOk()
             ->assertSee('map-container')
-            ->assertSee('واحدها');
+            ->assertSee('واحدها')
+            ->assertSee('stats.hardware', false)
+            ->assertSee('filters.hardware_type', false);
     }
 
     // ==================== Marker scoping ====================

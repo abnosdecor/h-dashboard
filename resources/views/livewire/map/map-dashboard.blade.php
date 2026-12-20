@@ -228,6 +228,7 @@ return new class extends Component
 
         <!-- Filters -->
         <div class="flex items-center gap-2">
+@if (app(\HDashboard\Core\Modules\ModuleRegistry::class)->has('hardware'))
             <select x-model="filters.hardware_type" @change="setFilter('hardware_type', $event.target.value)"
                     class="select select-sm w-32" x-show="activeLayers.includes('hardware')">
                 <option value="">همه انواع</option>
@@ -236,6 +237,7 @@ return new class extends Component
                 <option value="server">سرور</option>
                 <option value="printer">پرینتر</option>
             </select>
+            @endif
 
             <select x-model="filters.ticket_priority" @change="setFilter('ticket_priority', $event.target.value)"
                     class="select select-sm w-28" x-show="activeLayers.includes('tickets')">
@@ -303,10 +305,12 @@ return new class extends Component
                 <i class="fa fa-map-marker-alt"></i>
                 <span>واحدها: <span x-text="stats.units"></span></span>
             </div>
+@if (app(\HDashboard\Core\Modules\ModuleRegistry::class)->has('hardware'))
             <div class="badge badge-secondary gap-1">
                 <i class="fa fa-desktop"></i>
                 <span>سخت‌افزار: <span x-text="stats.hardware"></span></span>
             </div>
+            @endif
             <div class="badge badge-warning gap-1">
                 <i class="fa fa-ticket"></i>
                 <span>تیکت باز: <span x-text="stats.open_tickets"></span></span>

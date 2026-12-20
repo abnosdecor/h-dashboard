@@ -11,6 +11,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
+use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 use Tests\Support\Compositions\WithoutHardwareTestCase;
 
@@ -72,4 +73,23 @@ test('unit deletion impact counts no hardware without the hardware module', func
     Hardware::factory()->create(['n_code' => $person->n_code]);
 
     expect(app(UnitDeletionService::class)->impact($unit)->hardware)->toBe(0);
+});
+
+test('the map dashboard renders no hardware filter or stat badge without the hardware module', function () {
+    $this->seed(PermissionSeeder::class);
+
+    $unit = Unit::factory()->create();
+    $person = Person::factory()->create(['u_id' => $unit->id]);
+    $user = User::factory()->create(['n_code' => $person->n_code]);
+    $user->givePermissionTo('map');
+    $user->units()->attach($unit->id, ['role' => 'staff', 'is_primary' => true]);
+
+    $this->actingAs($user);
+    Session::put('current_unit_id', $unit->id);
+
+    Livewire::test('map.map-dashboard')
+        ->assertOk()
+        ->assertSee('واحدها')
+        ->assertDontSee('filters.hardware_type', escape: false)
+        ->assertDontSee('stats.hardware', escape: false);
 });
