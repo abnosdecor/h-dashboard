@@ -65,7 +65,9 @@
         </h4>
         <ul class="space-y-1 text-xs text-base-content/70">
             <li>• حذف نقشی که به کاربران داده شده، مجوزهای آن کاربران را می‌گیرد</li>
+            @if (app(\HDashboard\Core\Modules\ModuleRegistry::class)->has('hardware'))
             <li>• مجوز <code>manage_hardware</code> برای دسترسی به سخت‌افزار و AI لازم است</li>
+            @endif
             <li>• کنترل دسترسی واحد سازمانی علاوه بر نقش‌ها اعمال می‌شود</li>
         </ul>
     </div>

@@ -16,8 +16,10 @@
             سخت‌افزار و زیرساخت
         </h4>
         <div class="grid grid-cols-2 gap-2 text-sm">
+            @if (app(\HDashboard\Core\Modules\ModuleRegistry::class)->has('hardware'))
             <span class="badge badge-outline">manage_hardware</span> <span class="text-base-content/70">شناسنامه سخت‌افزار و زمان‌بندی تعمیرات (CRUD + AI)</span>
             <span class="badge badge-outline">manage_zabbix</span> <span class="text-base-content/70">مدیریت دستگاه‌های مانیتورینگ زبیکس</span>
+            @endif
             <span class="badge badge-outline">map</span> <span class="text-base-content/70">نقشه‌ها و داشبورد GIS</span>
             <span class="badge badge-outline">bw</span> <span class="text-base-content/70">آنالیز شبکه (صفحات شبکه‌ها و وایرلس‌ها)</span>
             <span class="badge badge-outline">op-cache</span> <span class="text-base-content/70">دسترسی به کش سرور (فقط خارج از production)</span>

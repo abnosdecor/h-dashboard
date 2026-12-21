@@ -93,3 +93,11 @@ test('the map dashboard renders no hardware filter or stat badge without the har
         ->assertDontSee('filters.hardware_type', escape: false)
         ->assertDontSee('stats.hardware', escape: false);
 });
+
+test('the permissions and roles help pages do not document hardware permissions without the module', function () {
+    $permissions = Blade::render('<x-help.content.permissions />');
+    $roles = Blade::render('<x-help.content.roles />');
+
+    expect($permissions)->not->toContain('>manage_hardware<')->not->toContain('>manage_zabbix<')
+        ->and($roles)->not->toContain('<code>manage_hardware</code> برای');
+});
