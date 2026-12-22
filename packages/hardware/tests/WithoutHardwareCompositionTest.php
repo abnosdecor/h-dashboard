@@ -101,3 +101,7 @@ test('the permissions and roles help pages do not document hardware permissions 
     expect($permissions)->not->toContain('>manage_hardware<')->not->toContain('>manage_zabbix<')
         ->and($roles)->not->toContain('<code>manage_hardware</code> برای');
 });
+
+test('the networks help page does not link to the zabbix devices page without the module', function () {
+    expect(Blade::render('<x-help.content.networks />'))->not->toContain('/it/zabbix-devices');
+});
