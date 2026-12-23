@@ -2,8 +2,8 @@
 
 namespace App\Console\Commands;
 
-use App\Models\MaintenanceSchedule;
 use App\Models\Ticket;
+use HDashboard\Hardware\Models\MaintenanceSchedule;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;

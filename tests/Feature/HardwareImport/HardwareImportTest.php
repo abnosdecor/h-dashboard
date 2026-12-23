@@ -4,8 +4,6 @@ namespace Tests\Feature\HardwareImport;
 
 use App\Imports\HardwareImport;
 use App\Models\Estekhdam;
-use App\Models\Hardware;
-use App\Models\HardwareAudit;
 use App\Models\Person;
 use App\Models\Radif;
 use App\Models\Semat;
@@ -13,6 +11,8 @@ use App\Models\Tahsil;
 use App\Models\Unit;
 use App\Models\User;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Maatwebsite\Excel\Facades\Excel;

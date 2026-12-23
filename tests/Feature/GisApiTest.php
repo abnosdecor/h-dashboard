@@ -4,11 +4,11 @@ namespace Tests\Feature;
 
 use App\Http\Controllers\Api\GisController;
 use App\Http\Requests\UnitScopedRequest;
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\Ticket;
 use App\Models\Unit;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Session;

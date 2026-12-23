@@ -1,10 +1,10 @@
 <?php
 
-use App\Models\MaintenanceSchedule;
 use App\Models\Unit;
 use App\Models\User;
 use App\Services\AccessService;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\MaintenanceSchedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;

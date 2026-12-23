@@ -3,12 +3,12 @@
 namespace Tests\Feature\Jobs;
 
 use App\Jobs\ImportHardwareJob;
-use App\Models\Hardware;
-use App\Models\HardwareAudit;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Support\ImportStatus;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;

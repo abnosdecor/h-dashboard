@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\ZabbixDevice;
 use App\Services\Zabbix\ZabbixClient;
 use App\Traits\ClampsPageSize;
 use App\Traits\PersianNormalizer;
+use HDashboard\Hardware\Models\ZabbixDevice;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Component;
 use Livewire\WithPagination;

@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\Hardware;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Testing\File;
 use Illuminate\Http\UploadedFile;

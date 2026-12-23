@@ -2,13 +2,13 @@
 
 namespace Tests\Feature;
 
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Models\User;
 use App\Services\CacheInvalidationService;
 use App\Services\CacheInvalidationServiceInterface;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Tests\Support\Concerns\InteractsWithTestSetup;

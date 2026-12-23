@@ -1,7 +1,5 @@
 <?php
 
-use App\Models\Hardware;
-use App\Models\HardwareAudit;
 use App\Models\Person;
 use App\Observers\HardwareAuditObserver;
 use App\Services\AccessService;
@@ -12,6 +10,8 @@ use App\Support\HardwareRules;
 use App\Traits\ClampsPageSize;
 use App\Traits\HardwareIndexHelpers;
 use App\Traits\PersianNormalizer;
+use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -258,7 +258,7 @@ return new class extends Component
         ]);
     }
 
-    /** @var array<string, string> $toggleFilterAllowlist Explicit allowlist of client-supplied property names. */
+    /** @var array<string, string> Explicit allowlist of client-supplied property names. */
     private const TOGGLE_FILTER_ALLOWLIST = [
         'filterType',
         'filterOs',

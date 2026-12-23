@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\Estekhdam;
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\Radif;
 use App\Models\Semat;
@@ -10,6 +9,7 @@ use App\Models\Todo;
 use App\Models\Unit;
 use App\Models\User;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;

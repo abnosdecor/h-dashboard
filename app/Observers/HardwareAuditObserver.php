@@ -2,10 +2,10 @@
 
 namespace App\Observers;
 
-use App\Models\Hardware;
-use App\Models\HardwareAudit;
 use App\Support\ExcelCell;
 use App\Support\HardwareAuditChange;
+use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Facades\Auth;
 

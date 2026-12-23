@@ -3,11 +3,11 @@
 namespace Tests\Feature;
 
 use App\Imports\HardwareImport;
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\User;
 use App\Support\ImportPreviewStore;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;

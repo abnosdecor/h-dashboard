@@ -3,7 +3,6 @@
 namespace App\Providers;
 
 use App\Models\ActivityLog;
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\Ticket;
 use App\Models\Todo;
@@ -26,6 +25,7 @@ use App\View\Components\CspModal;
 use App\View\Components\CspTable;
 use HDashboard\Core\Modules\ModuleManifest;
 use HDashboard\Core\Modules\ModuleRegistry;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Blade;

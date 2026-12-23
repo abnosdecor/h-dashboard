@@ -1,11 +1,11 @@
 <?php
 
 use App\Exceptions\BackupValidationException;
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\User;
 use App\Services\Backup\BackupService;
 use App\Services\Backup\RestoreService;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;

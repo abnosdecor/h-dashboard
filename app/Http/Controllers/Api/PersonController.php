@@ -4,12 +4,12 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UnitScopedRequest;
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\User;
 use App\Rules\PerPage;
 use App\Support\PersonRules;
 use App\Traits\PersianNormalizer;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Http\JsonResponse;
 
 class PersonController extends Controller

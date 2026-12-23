@@ -2,7 +2,7 @@
 
 namespace App\Support;
 
-use App\Models\Hardware;
+use HDashboard\Hardware\Models\Hardware;
 
 /**
  * The `hardware_audits.changes` contract (#927).

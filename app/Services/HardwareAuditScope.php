@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\HardwareAudit;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 

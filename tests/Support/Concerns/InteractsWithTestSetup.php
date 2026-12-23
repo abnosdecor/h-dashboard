@@ -2,7 +2,6 @@
 
 namespace Tests\Support\Concerns;
 
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Models\User;
@@ -11,6 +10,7 @@ use Database\Factories\EstekhdamFactory;
 use Database\Factories\RadifFactory;
 use Database\Factories\SematFactory;
 use Database\Factories\TahsilFactory;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;

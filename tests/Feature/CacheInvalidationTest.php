@@ -2,9 +2,9 @@
 
 namespace Tests\Feature;
 
-use App\Models\Hardware;
 use App\Models\User;
 use App\Services\CacheInvalidationService;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Tests\Support\Concerns\InteractsWithTestSetup;

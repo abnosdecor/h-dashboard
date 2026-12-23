@@ -1,6 +1,5 @@
 <?php
 use App\Models\Estekhdam;
-use App\Models\Hardware;
 use App\Models\Person as PersonModel;
 use App\Models\Radif;
 use App\Models\Semat;
@@ -10,6 +9,7 @@ use App\Services\AccessService;
 use App\Support\PersonRules;
 use App\Traits\ClampsPageSize;
 use App\Traits\PersianNormalizer;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Component;
 use Livewire\WithPagination;

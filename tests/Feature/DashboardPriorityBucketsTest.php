@@ -2,9 +2,9 @@
 
 namespace Tests\Feature;
 
-use App\Models\MaintenanceSchedule;
 use App\Models\Ticket;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\MaintenanceSchedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\Support\Concerns\InteractsWithTestSetup;

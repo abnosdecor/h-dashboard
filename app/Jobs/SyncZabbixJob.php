@@ -2,9 +2,9 @@
 
 namespace App\Jobs;
 
-use App\Models\ZabbixSyncLog;
 use App\Services\Zabbix\ZabbixClient;
 use App\Services\Zabbix\ZabbixResult;
+use HDashboard\Hardware\Models\ZabbixSyncLog;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;

@@ -2,11 +2,11 @@
 
 namespace App\Services;
 
-use App\Models\HardwareAudit;
 use App\Models\User;
 use App\Support\ExcelCell;
 use App\Support\HardwareAuditChange;
 use Closure;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Support\Facades\Auth;
 
 /**

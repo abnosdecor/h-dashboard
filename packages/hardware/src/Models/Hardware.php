@@ -1,13 +1,15 @@
 <?php
 
-namespace App\Models;
+namespace HDashboard\Hardware\Models;
 
+use App\Models\Person;
 use App\Services\CacheInvalidationServiceInterface;
 use App\Support\HardwareFilters;
 use App\Traits\PersianNormalizer;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use HDashboard\Hardware\Database\Factories\HardwareFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -45,6 +47,11 @@ use Illuminate\Support\Facades\Cache;
 class Hardware extends Model
 {
     use HasFactory;
+
+    protected static function newFactory(): HardwareFactory
+    {
+        return HardwareFactory::new();
+    }
     use PersianNormalizer;
 
     /**

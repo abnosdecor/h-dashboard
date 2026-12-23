@@ -3,10 +3,10 @@
 namespace App\Imports;
 
 use App\Exports\Concerns\FormatsJalaliDates;
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Services\HardwareBulkAuditWriter;
 use App\Support\HardwareAuditChange;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\ToCollection;

@@ -3,11 +3,11 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\Api\HardwareController;
-use App\Models\Hardware;
-use App\Models\HardwareAudit;
 use App\Support\HardwareAuditChange;
 use App\Support\HardwareRules;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Support\Concerns\InteractsWithTestSetup;
 use Tests\TestCase;

@@ -79,37 +79,37 @@ parameters:
 			path: app/Exports/HardwareExport.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Hardware\:\:\$f_name\.$#'
+			message: '#^Access to an undefined property HDashboard\\Hardware\\Models\\Hardware\:\:\$f_name\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/Api/GisController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Hardware\:\:\$l_name\.$#'
+			message: '#^Access to an undefined property HDashboard\\Hardware\\Models\\Hardware\:\:\$l_name\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/Api/GisController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Hardware\:\:\$unit_id\.$#'
+			message: '#^Access to an undefined property HDashboard\\Hardware\\Models\\Hardware\:\:\$unit_id\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/Api/GisController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Hardware\:\:\$unit_lat\.$#'
+			message: '#^Access to an undefined property HDashboard\\Hardware\\Models\\Hardware\:\:\$unit_lat\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/Api/GisController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Hardware\:\:\$unit_lng\.$#'
+			message: '#^Access to an undefined property HDashboard\\Hardware\\Models\\Hardware\:\:\$unit_lng\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/Api/GisController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\Hardware\:\:\$unit_name\.$#'
+			message: '#^Access to an undefined property HDashboard\\Hardware\\Models\\Hardware\:\:\$unit_name\.$#'
 			identifier: property.notFound
 			count: 1
 			path: app/Http/Controllers/Api/GisController.php
@@ -157,7 +157,7 @@ parameters:
 			path: app/Http/Controllers/Api/GisController.php
 
 		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Hardware\>\:\:map\(\) contains unresolvable type\.$#'
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,HDashboard\\Hardware\\Models\\Hardware\>\:\:map\(\) contains unresolvable type\.$#'
 			identifier: argument.unresolvableType
 			count: 1
 			path: app/Http/Controllers/Api/GisController.php
@@ -169,7 +169,7 @@ parameters:
 			path: app/Http/Controllers/Api/GisController.php
 
 		-
-			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\Hardware\>\:\:map\(\) contains unresolvable type\.$#'
+			message: '#^Return type of call to method Illuminate\\Database\\Eloquent\\Collection\<int,HDashboard\\Hardware\\Models\\Hardware\>\:\:map\(\) contains unresolvable type\.$#'
 			identifier: method.unresolvableReturnType
 			count: 1
 			path: app/Http/Controllers/Api/GisController.php
@@ -571,46 +571,46 @@ parameters:
 			path: app/Models/Estekhdam.php
 
 		-
-			message: '#^Class App\\Models\\Hardware uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			message: '#^Class HDashboard\\Hardware\\Models\\Hardware uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
 			identifier: missingType.generics
 			count: 1
-			path: app/Models/Hardware.php
+			path: packages/hardware/src/Models/Hardware.php
 
 		-
-			message: '#^Method App\\Models\\Hardware\:\:audits\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			message: '#^Method HDashboard\\Hardware\\Models\\Hardware\:\:audits\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\HasMany does not specify its types\: TRelatedModel, TDeclaringModel$#'
 			identifier: missingType.generics
 			count: 1
-			path: app/Models/Hardware.php
+			path: packages/hardware/src/Models/Hardware.php
 
 		-
-			message: '#^Method App\\Models\\Hardware\:\:person\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			message: '#^Method HDashboard\\Hardware\\Models\\Hardware\:\:person\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
 			identifier: missingType.generics
 			count: 1
-			path: app/Models/Hardware.php
+			path: packages/hardware/src/Models/Hardware.php
 
 		-
 			message: '#^Right side of && is always true\.$#'
 			identifier: booleanAnd.rightAlwaysTrue
 			count: 1
-			path: app/Models/Hardware.php
+			path: packages/hardware/src/Models/Hardware.php
 
 		-
-			message: '#^Method App\\Models\\HardwareAudit\:\:hardware\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			message: '#^Method HDashboard\\Hardware\\Models\\HardwareAudit\:\:hardware\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
 			identifier: missingType.generics
 			count: 1
-			path: app/Models/HardwareAudit.php
+			path: packages/hardware/src/Models/HardwareAudit.php
 
 		-
-			message: '#^Method App\\Models\\HardwareAudit\:\:user\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			message: '#^Method HDashboard\\Hardware\\Models\\HardwareAudit\:\:user\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
 			identifier: missingType.generics
 			count: 1
-			path: app/Models/HardwareAudit.php
+			path: packages/hardware/src/Models/HardwareAudit.php
 
 		-
-			message: '#^Method App\\Models\\MaintenanceSchedule\:\:unit\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
+			message: '#^Method HDashboard\\Hardware\\Models\\MaintenanceSchedule\:\:unit\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
 			identifier: missingType.generics
 			count: 1
-			path: app/Models/MaintenanceSchedule.php
+			path: packages/hardware/src/Models/MaintenanceSchedule.php
 
 		-
 			message: '#^Method App\\Models\\Notification\:\:user\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
@@ -1225,10 +1225,10 @@ parameters:
 			path: app/Models/User.php
 
 		-
-			message: '#^Class App\\Models\\ZabbixDevice uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
+			message: '#^Class HDashboard\\Hardware\\Models\\ZabbixDevice uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
 			identifier: missingType.generics
 			count: 1
-			path: app/Models/ZabbixDevice.php
+			path: packages/hardware/src/Models/ZabbixDevice.php
 
 		-
 			message: '#^Method App\\Observers\\HardwareAuditObserver\:\:getChangedFields\(\) return type has no value type specified in iterable type array\.$#'
@@ -1393,7 +1393,7 @@ parameters:
 			path: app/Traits/HardwareIndexHelpers.php
 
 		-
-			message: '#^Property App\\Models\\HardwareAudit\:\:\$changes \(array\<string, mixed\>\) on left side of \?\? is not nullable\.$#'
+			message: '#^Property HDashboard\\Hardware\\Models\\HardwareAudit\:\:\$changes \(array\<string, mixed\>\) on left side of \?\? is not nullable\.$#'
 			identifier: nullCoalesce.property
 			count: 1
 			path: app/Traits/HardwareIndexHelpers.php

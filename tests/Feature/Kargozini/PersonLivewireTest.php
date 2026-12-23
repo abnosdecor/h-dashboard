@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Kargozini;
 
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\Person as PersonModel;
 use App\Models\Radif;
@@ -11,6 +10,7 @@ use App\Models\UnitType;
 use App\Models\User;
 use Closure;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;

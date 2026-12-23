@@ -1,12 +1,12 @@
 <?php
 
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Models\User;
 use App\Services\UnitDeletionService;
 use Database\Seeders\PermissionSeeder;
 use HDashboard\Core\Modules\ModuleRegistry;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\DB;

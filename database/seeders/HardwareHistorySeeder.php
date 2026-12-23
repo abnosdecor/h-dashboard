@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\HardwareAudit;
 use App\Models\User;
 use Carbon\Carbon;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 

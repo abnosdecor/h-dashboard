@@ -2,13 +2,13 @@
 
 namespace Tests\Feature;
 
-use App\Models\Hardware;
-use App\Models\HardwareAudit;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Models\User;
 use App\Observers\HardwareAuditObserver;
 use App\Support\HardwareAuditChange;
+use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;

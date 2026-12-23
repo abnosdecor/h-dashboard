@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace HDashboard\Hardware\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;

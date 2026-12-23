@@ -3,9 +3,9 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\Api\TrafficController;
-use App\Models\ZabbixDevice;
 use App\Services\ZabbixService;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\ZabbixDevice;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;

@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Hardware;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 

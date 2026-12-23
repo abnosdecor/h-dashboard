@@ -2,9 +2,9 @@
 
 namespace App\Console\Commands;
 
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Traits\PersianNormalizer;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;

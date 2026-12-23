@@ -5,11 +5,11 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\GisRequest;
 use App\Http\Requests\UnitScopedRequest;
-use App\Models\Hardware;
 use App\Models\Ticket;
 use App\Models\Unit;
 use App\Services\CacheInvalidationServiceInterface;
 use App\Traits\PersianNormalizer;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cache;
 

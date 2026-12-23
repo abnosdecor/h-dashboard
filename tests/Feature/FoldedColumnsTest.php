@@ -4,11 +4,11 @@ namespace Tests\Feature;
 
 use App\Http\Controllers\Api\PersonsExportController;
 use App\Http\Requests\UnitScopedRequest;
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Support\HardwareFilters;
 use App\Traits\PersianNormalizer;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\DataProvider;

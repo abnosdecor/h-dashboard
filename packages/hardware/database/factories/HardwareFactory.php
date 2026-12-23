@@ -1,8 +1,8 @@
 <?php
 
-namespace Database\Factories;
+namespace HDashboard\Hardware\Database\Factories;
 
-use App\Models\Hardware;
+use HDashboard\Hardware\Models\Hardware;
 use App\Models\Person;
 use App\Models\Unit;
 use Illuminate\Database\Eloquent\Factories\Factory;

@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Models\ZabbixDevice;
 use App\Services\CacheInvalidationServiceInterface;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\ZabbixDeviceSeeder;
+use HDashboard\Hardware\Models\ZabbixDevice;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\Support\Concerns\InteractsWithTestSetup;

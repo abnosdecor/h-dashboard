@@ -1,9 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\HardwareController;
-use App\Models\Hardware;
-use App\Models\HardwareAudit;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\Support\Concerns\InteractsWithTestSetup;

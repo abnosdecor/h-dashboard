@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Models\HardwareAudit;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;

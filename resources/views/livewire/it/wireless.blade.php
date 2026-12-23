@@ -1,10 +1,11 @@
 <?php
 
-use App\Models\ZabbixDevice;
 use App\Services\CacheInvalidationServiceInterface;
+use HDashboard\Hardware\Models\ZabbixDevice;
 use Livewire\Component;
 
-return new class extends Component {
+return new class extends Component
+{
     /**
      * نمایش دستگاه‌های بی‌سیم — از جدول `zabbix_devices` خوانده می‌شود (Issue #698).
      * شکل آرایه مثل قبل است تا حلقه @foreach بدون تغییر بماند.

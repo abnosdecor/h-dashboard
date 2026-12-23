@@ -3,9 +3,9 @@
 namespace Tests\Feature;
 
 use App\Console\Commands\GenerateDueMaintenance;
-use App\Models\MaintenanceSchedule;
 use App\Models\Ticket;
 use App\Models\Unit;
+use HDashboard\Hardware\Models\MaintenanceSchedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;

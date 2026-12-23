@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UnitScopedRequest;
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Rules\PerPage;
 use App\Services\CacheInvalidationServiceInterface;
@@ -13,6 +12,7 @@ use App\Support\HardwareAuditChange;
 use App\Support\HardwareRules;
 use App\Support\ScopeCacheKey;
 use App\Traits\PersianNormalizer;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 

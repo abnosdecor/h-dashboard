@@ -1,7 +1,6 @@
 <?php
 
 use App\Exceptions\BackupValidationException;
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\User;
 use App\Services\Backup\ArchiveBackupSource;
@@ -10,6 +9,7 @@ use App\Services\Backup\BackupImportValidator;
 use App\Services\Backup\BackupService;
 use App\Support\Backup\BackupProblem;
 use App\Support\Backup\TableRegistry;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;

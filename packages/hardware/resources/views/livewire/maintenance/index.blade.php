@@ -1,11 +1,11 @@
 <?php
 
-use App\Models\MaintenanceSchedule;
 use App\Models\Unit;
 use App\Models\User;
 use App\Services\AccessService;
 use App\Traits\ClampsPageSize;
 use App\Traits\PersianNormalizer;
+use HDashboard\Hardware\Models\MaintenanceSchedule;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;

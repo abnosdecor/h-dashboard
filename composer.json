@@ -53,6 +53,7 @@
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/",
+            "HDashboard\\Hardware\\Database\\Factories\\": "packages/hardware/database/factories/",
             "HDashboard\\Diseases\\Database\\Factories\\": "packages/diseases/database/factories/",
             "HDashboard\\Diseases\\Database\\Seeders\\": "packages/diseases/database/seeders/"
         }

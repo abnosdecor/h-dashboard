@@ -2,12 +2,12 @@
 
 use App\Models\ActivityLog;
 use App\Models\Estekhdam;
-use App\Models\MaintenanceSchedule;
 use App\Models\Radif;
 use App\Models\Semat;
 use App\Models\Tahsil;
 use App\Models\Unit;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\MaintenanceSchedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;

@@ -3,8 +3,8 @@
 namespace Tests\Feature;
 
 use App\Exports\HardwareAuditsExport;
-use App\Models\HardwareAudit;
 use App\Support\HardwareAuditChange;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;

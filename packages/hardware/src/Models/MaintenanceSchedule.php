@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Models;
+namespace HDashboard\Hardware\Models;
 
+use App\Models\Unit;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

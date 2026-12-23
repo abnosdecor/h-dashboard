@@ -2,9 +2,9 @@
 
 namespace App\Support;
 
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Traits\PersianNormalizer;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Database\Eloquent\Builder;
 
 /**

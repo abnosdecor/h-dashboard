@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\ZabbixDevice;
+use HDashboard\Hardware\Models\ZabbixDevice;
 use Illuminate\Database\Seeder;
 
 /**

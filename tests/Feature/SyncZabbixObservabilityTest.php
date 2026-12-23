@@ -3,10 +3,10 @@
 namespace Tests\Feature;
 
 use App\Jobs\SyncZabbixJob;
-use App\Models\ZabbixSyncLog;
 use App\Services\Zabbix\ZabbixClient;
 use App\Services\Zabbix\ZabbixResult;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Models\ZabbixSyncLog;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;

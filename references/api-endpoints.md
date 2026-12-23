@@ -254,7 +254,7 @@ All scoped via `AccessService::accessibleUnitIds()`. Web pages: `/hr-dashboard` 
 
 ### Zabbix sync observability (issue #740)
 
-`zabbix_sync_logs` — one row per `SyncZabbixJob` run (migration `2026_09_30_000002_create_zabbix_sync_logs_table.php`), model `App\Models\ZabbixSyncLog`.
+`zabbix_sync_logs` — one row per `SyncZabbixJob` run (migration `2026_09_30_000002_create_zabbix_sync_logs_table.php`), model `HDashboard\Hardware\Models\ZabbixSyncLog`.
 
 - Columns: `success`, `error`, `ran_at` (indexed).
 - `failed()` runs **only after the queue exhausts its tries**, so one job failure produces exactly one row — retries do not produce extra failure rows. It also calls `report($exception)` alongside `Log::error()`, so a dead log channel still records the failure.
@@ -375,7 +375,7 @@ nothing.
 
 - **Why:** `/it/networks` (25 traffic charts) and `/it/wireless` (14 gauges) baked Zabbix item IDs into the Blade components — retargeting a device after a Zabbix re-discovery meant a code change + deploy.
 - **Table `zabbix_devices`:** `type` (`network` | `wireless`), `out_item_id` / `in_item_id` (network pair), `signal_item_id` / `frequency_item_id` / `response_item_id` (wireless trio), `initial_duration` (default 3600), `min` / `max` (gauge range, wireless defaults -85 / -45), `sort_order`, `is_active`.
-- **Model `App\Models\ZabbixDevice`:** scopes `active()`, `ordered()`, `ofType()`; `itemIds()` returns every non-empty item ID; `saved` / `deleted` bump the `zabbix_devices` version counter.
+- **Model `HDashboard\Hardware\Models\ZabbixDevice`:** scopes `active()`, `ordered()`, `ofType()`; `itemIds()` returns every non-empty item ID; `saved` / `deleted` bump the `zabbix_devices` version counter.
 - **Seed:** `database/seeders/ZabbixDeviceSeeder` copies the 39 formerly hardcoded rows verbatim (25 network + 14 wireless) and runs from `DatabaseSeeder`; re-running it is idempotent.
 - **Display pages** read `ZabbixDevice::query()->active()->ofType(...)->ordered()` through `CacheInvalidationService::remember('zabbix_devices', …, 5 min)` and map to the exact array shape the child components already take — `it.network-traffic-chart` and `it.multi-gauge` are untouched. When the table is empty they render «دستگاهی برای نمایش ثبت نشده است.»
 - **Permissions:** viewing stays behind `map`; managing requires the new `manage_zabbix` permission (created in `PermissionSeeder`, granted to `admin` by `RoleSeeder`). Guest → 302 `/login`, authenticated without the permission → 403.

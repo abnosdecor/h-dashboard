@@ -2,12 +2,12 @@
 
 namespace App\Services;
 
-use App\Models\Hardware;
 use App\Models\Person;
 use App\Models\Ticket;
 use App\Models\Todo;
 use App\Models\Unit;
 use HDashboard\Core\Modules\ModuleRegistry;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Support\Facades\DB;
 
 /**

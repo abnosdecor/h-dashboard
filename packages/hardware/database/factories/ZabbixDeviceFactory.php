@@ -1,8 +1,8 @@
 <?php
 
-namespace Database\Factories;
+namespace HDashboard\Hardware\Database\Factories;
 
-use App\Models\ZabbixDevice;
+use HDashboard\Hardware\Models\ZabbixDevice;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

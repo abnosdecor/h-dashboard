@@ -1,10 +1,10 @@
 <?php
 
-use App\Models\ZabbixDevice;
 use App\Services\CacheInvalidationServiceInterface;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
 use Database\Seeders\ZabbixDeviceSeeder;
+use HDashboard\Hardware\Models\ZabbixDevice;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Livewire\Livewire;

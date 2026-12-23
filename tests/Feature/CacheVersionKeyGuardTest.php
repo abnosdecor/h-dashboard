@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Console\Commands\PruneStaleCache;
-use App\Models\ZabbixDevice;
+use HDashboard\Hardware\Models\ZabbixDevice;
 use Illuminate\Support\Facades\File;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Support\SourceRoots;

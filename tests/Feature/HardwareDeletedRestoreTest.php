@@ -1,13 +1,13 @@
 <?php
 
 use App\Http\Controllers\Api\HardwareController;
-use App\Models\Hardware;
-use App\Models\HardwareAudit;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Models\User;
 use App\Observers\HardwareAuditObserver;
 use App\Support\ExcelCell;
+use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Session;
 use Livewire\Livewire;

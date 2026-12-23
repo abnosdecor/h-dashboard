@@ -2,8 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Hardware;
-use App\Models\HardwareAudit;
 use App\Models\Notification;
 use App\Models\Person;
 use App\Models\Ticket;
@@ -14,6 +12,8 @@ use App\Models\UnitType;
 use App\Models\User;
 use Database\Seeders\PermissionSeeder;
 use Database\Seeders\RoleSeeder;
+use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;

@@ -2,13 +2,13 @@
 
 namespace App\Traits;
 
-use App\Models\Hardware;
-use App\Models\HardwareAudit;
 use App\Models\User;
 use App\Observers\HardwareAuditObserver;
 use App\Services\HardwareAuditScope;
 use App\Support\ExcelCell;
 use App\Support\HardwareAuditChange;
+use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;

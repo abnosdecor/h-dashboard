@@ -1,8 +1,8 @@
 <?php
 
 use App\Console\Commands\NormalizePersianText;
-use App\Models\Hardware;
 use App\Models\Person;
+use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\Support\Concerns\InteractsWithTestSetup;

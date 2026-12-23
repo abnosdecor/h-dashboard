@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Models;
+namespace HDashboard\Hardware\Models;
 
 use App\Services\CacheInvalidationServiceInterface;
 use Illuminate\Database\Eloquent\Builder;
+use HDashboard\Hardware\Database\Factories\ZabbixDeviceFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
@@ -36,6 +37,11 @@ use Illuminate\Support\Carbon;
 class ZabbixDevice extends Model
 {
     use HasFactory;
+
+    protected static function newFactory(): ZabbixDeviceFactory
+    {
+        return ZabbixDeviceFactory::new();
+    }
 
     public const TYPE_NETWORK = 'network';
 
