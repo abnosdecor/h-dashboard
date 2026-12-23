@@ -258,7 +258,7 @@ return new class extends Component
         ]);
     }
 
-    /** @var array<string, string> Explicit allowlist of client-supplied property names. */
+    /** @var list<string> Explicit allowlist of client-supplied property names. */
     private const TOGGLE_FILTER_ALLOWLIST = [
         'filterType',
         'filterOs',
