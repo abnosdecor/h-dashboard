@@ -4,11 +4,11 @@ namespace Tests\Feature;
 
 use App\Models\Unit;
 use App\Models\User;
-use App\Support\HardwareAuditChange;
-use App\Support\HardwareRules;
 use Database\Seeders\PermissionSeeder;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
+use HDashboard\Hardware\Support\HardwareAuditChange;
+use HDashboard\Hardware\Support\HardwareRules;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Session;
 use Livewire\Livewire;

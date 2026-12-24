@@ -4,9 +4,9 @@ namespace App\Services;
 
 use App\Models\User;
 use App\Support\ExcelCell;
-use App\Support\HardwareAuditChange;
 use Closure;
 use HDashboard\Hardware\Models\HardwareAudit;
+use HDashboard\Hardware\Support\HardwareAuditChange;
 use Illuminate\Support\Facades\Auth;
 
 /**

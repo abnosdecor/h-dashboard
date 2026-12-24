@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Support\HardwareAuditChange;
 use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Support\HardwareAuditChange;
 use Tests\TestCase;
 
 /**

@@ -3,7 +3,7 @@
 namespace App\Exports;
 
 use App\Support\ExcelCell;
-use App\Support\HardwareAuditChange;
+use HDashboard\Hardware\Support\HardwareAuditChange;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Maatwebsite\Excel\Concerns\FromQuery;

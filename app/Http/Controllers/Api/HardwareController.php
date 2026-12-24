@@ -8,11 +8,11 @@ use App\Models\Person;
 use App\Rules\PerPage;
 use App\Services\CacheInvalidationServiceInterface;
 use App\Services\HardwareBulkAuditWriter;
-use App\Support\HardwareAuditChange;
-use App\Support\HardwareRules;
 use App\Support\ScopeCacheKey;
 use App\Traits\PersianNormalizer;
 use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Support\HardwareAuditChange;
+use HDashboard\Hardware\Support\HardwareRules;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
 
@@ -21,7 +21,7 @@ class HardwareController extends Controller
     use PersianNormalizer;
 
     /**
-     * Shared hardware validation rules — see `App\Support\HardwareRules`.
+     * Shared hardware validation rules — see `HDashboard\Hardware\Support\HardwareRules`.
      *
      * @param  bool  $required  true = store (n_code/pc_name required), false = update (sometimes|required)
      * @param  bool  $includeShutdown  true = include shutdown boolean (update only)

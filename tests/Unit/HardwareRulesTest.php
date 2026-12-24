@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Support\HardwareRules;
 use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Support\HardwareRules;
 use Tests\TestCase;
 
 /**

@@ -1,7 +1,7 @@
 <?php
 
-use App\Support\HardwareAuditChange;
 use HDashboard\Hardware\Models\HardwareAudit;
+use HDashboard\Hardware\Support\HardwareAuditChange;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 

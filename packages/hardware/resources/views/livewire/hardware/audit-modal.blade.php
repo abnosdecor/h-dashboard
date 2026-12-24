@@ -59,11 +59,11 @@
                             // as "this action changed nothing", which is worse
                             // than a readable one-liner.
                             $auditChanges = $entry['changes'] ?? null;
-                            $changeLines = \App\Support\HardwareAuditChange::lines($auditChanges);
+                            $changeLines = \HDashboard\Hardware\Support\HardwareAuditChange::lines($auditChanges);
                         @endphp
                         @if($changeLines)
                             <div class="space-y-1 mt-1">
-                                @if(\App\Support\HardwareAuditChange::isDiffList($auditChanges))
+                                @if(\HDashboard\Hardware\Support\HardwareAuditChange::isDiffList($auditChanges))
                                     @foreach($auditChanges as $change)
                                         <div class="flex items-center justify-between gap-2 text-xs bg-base-300/30 rounded px-2 py-1"
                                              title="{{ $change['old'] ?? '' }} ← {{ $change['new'] ?? '' }}">

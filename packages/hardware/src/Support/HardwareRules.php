@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support;
+namespace HDashboard\Hardware\Support;
 
 use Illuminate\Database\Query\Builder;
 use Illuminate\Validation\Rule;

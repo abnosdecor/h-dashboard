@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Support;
+namespace HDashboard\Hardware\Support;
 
+use App\Support\ExcelCell;
 use HDashboard\Hardware\Models\Hardware;
 
 /**
