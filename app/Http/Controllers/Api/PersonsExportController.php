@@ -6,7 +6,6 @@ use App\Exports\PersonsExport;
 use App\Http\Requests\UnitScopedRequest;
 use App\Models\Person;
 use App\Models\Unit;
-use App\Support\HardwareFilters;
 use App\Traits\PersianNormalizer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Routing\Controller;
@@ -15,6 +14,13 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class PersonsExportController extends Controller
 {
+    /**
+     * Max unit ids resolved into an indexable `IN` arm before falling back to
+     * the semi-join (#1482). Same value as the hardware filters' cap, but owned
+     * here so core does not depend on the optional hardware package.
+     */
+    private const UNIT_ARM_CAP = 5000;
+
     use PersianNormalizer;
 
     /**
@@ -119,7 +125,7 @@ class PersonsExportController extends Controller
                     ->all();
 
                 $outer->where(function (Builder $termQuery) use ($foldedTerm, $unitIds): void {
-                    if (count($unitIds) <= HardwareFilters::JOIN_ARM_CAP) {
+                    if (count($unitIds) <= self::UNIT_ARM_CAP) {
                         $termQuery->whereIn('u_id', $unitIds);
                     } else {
                         $termQuery->whereHas('unit', function (Builder $unitQuery) use ($foldedTerm): void {
