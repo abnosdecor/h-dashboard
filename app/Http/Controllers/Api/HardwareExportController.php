@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Exports\HardwareExport;
 use App\Http\Requests\UnitScopedRequest;
-use App\Support\HardwareFilters;
 use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Support\HardwareFilters;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 

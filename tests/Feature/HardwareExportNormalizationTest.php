@@ -166,7 +166,7 @@ class HardwareExportNormalizationTest extends TestCase
     #[Test]
     public function hardware_filters_keep_persian_normalization(): void
     {
-        $src = file_get_contents(base_path('app/Support/HardwareFilters.php'));
+        $src = file_get_contents(base_path('packages/hardware/src/Support/HardwareFilters.php'));
 
         expect($src)->toContain('use App\Traits\PersianNormalizer;');
         expect($src)->toContain('use PersianNormalizer;');

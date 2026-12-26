@@ -705,7 +705,7 @@ return new class extends Component
 
         // Issue #1050: one shared filter implementation for the model scopes,
         // the export controller and here.
-        \App\Support\HardwareFilters::apply($query, [
+        \HDashboard\Hardware\Support\HardwareFilters::apply($query, [
             'search' => $this->search,
             'type' => $this->filterType,
             'os' => $this->filterOs,

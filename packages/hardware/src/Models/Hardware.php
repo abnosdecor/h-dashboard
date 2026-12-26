@@ -4,12 +4,12 @@ namespace HDashboard\Hardware\Models;
 
 use App\Models\Person;
 use App\Services\CacheInvalidationServiceInterface;
-use App\Support\HardwareFilters;
 use App\Traits\PersianNormalizer;
 use Carbon\Carbon;
+use HDashboard\Hardware\Database\Factories\HardwareFactory;
+use HDashboard\Hardware\Support\HardwareFilters;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use HDashboard\Hardware\Database\Factories\HardwareFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -52,6 +52,7 @@ class Hardware extends Model
     {
         return HardwareFactory::new();
     }
+
     use PersianNormalizer;
 
     /**

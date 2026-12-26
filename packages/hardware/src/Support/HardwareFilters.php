@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support;
+namespace HDashboard\Hardware\Support;
 
 use App\Models\Person;
 use App\Traits\PersianNormalizer;
