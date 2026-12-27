@@ -4,8 +4,8 @@ namespace App\Imports;
 
 use App\Exports\Concerns\FormatsJalaliDates;
 use App\Models\Person;
-use App\Services\HardwareBulkAuditWriter;
 use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Services\HardwareBulkAuditWriter;
 use HDashboard\Hardware\Support\HardwareAuditChange;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;

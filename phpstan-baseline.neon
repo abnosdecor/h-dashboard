@@ -1291,16 +1291,16 @@ parameters:
 			path: packages/diseases/src/Services/Disease/DiseaseAggregationService.php
 
 		-
-			message: '#^Method App\\Services\\HardwareBulkAuditWriter\:\:batchInsertAudits\(\) has parameter \$hardwares with no type specified\.$#'
+			message: '#^Method HDashboard\\Hardware\\Services\\HardwareBulkAuditWriter\:\:batchInsertAudits\(\) has parameter \$hardwares with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
-			path: app/Services/HardwareBulkAuditWriter.php
+			path: packages/hardware/src/Services/HardwareBulkAuditWriter.php
 
 		-
-			message: '#^Method App\\Services\\HardwareBulkAuditWriter\:\:batchInsertAudits\(\) has parameter \$staticChanges with no value type specified in iterable type array\.$#'
+			message: '#^Method HDashboard\\Hardware\\Services\\HardwareBulkAuditWriter\:\:batchInsertAudits\(\) has parameter \$staticChanges with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: app/Services/HardwareBulkAuditWriter.php
+			path: packages/hardware/src/Services/HardwareBulkAuditWriter.php
 
 		-
 			message: '#^Method App\\Services\\NotificationService\:\:send\(\) has parameter \$data with no value type specified in iterable type array\.$#'

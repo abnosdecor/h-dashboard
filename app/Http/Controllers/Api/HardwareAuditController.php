@@ -8,11 +8,11 @@ use App\Http\Requests\UnitScopedRequest;
 use App\Models\Person;
 use App\Observers\HardwareAuditObserver;
 use App\Rules\PerPage;
-use App\Services\HardwareAuditScope;
 use App\Support\ExcelCell;
 use Carbon\Carbon;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
+use HDashboard\Hardware\Services\HardwareAuditScope;
 use HDashboard\Hardware\Support\HardwareAuditChange;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
@@ -529,7 +529,7 @@ class HardwareAuditController extends Controller
     /**
      * Check organizational access from an audit record (hardware may be gone).
      *
-     * Scope resolution itself lives in App\Services\HardwareAuditScope, the
+     * Scope resolution itself lives in HDashboard\Hardware\Services\HardwareAuditScope, the
      * single implementation shared with the Livewire hardware trail.
      * For a live hardware row we read its n_code directly; for a hard-deleted
      * row (the common case for restoreRecord) we fall back to the n_code stored

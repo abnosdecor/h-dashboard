@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace HDashboard\Hardware\Services;
 
 use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Support\Collection;

@@ -3,7 +3,7 @@
 use App\Models\Person;
 use App\Models\Unit;
 use App\Models\User;
-use App\Services\HardwareAuditScope;
+use HDashboard\Hardware\Services\HardwareAuditScope;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
