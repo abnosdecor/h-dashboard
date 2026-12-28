@@ -3,10 +3,10 @@
 namespace App\Traits;
 
 use App\Models\User;
-use App\Observers\HardwareAuditObserver;
 use App\Support\ExcelCell;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
+use HDashboard\Hardware\Observers\HardwareAuditObserver;
 use HDashboard\Hardware\Services\HardwareAuditScope;
 use HDashboard\Hardware\Support\HardwareAuditChange;
 use Illuminate\Database\UniqueConstraintViolationException;

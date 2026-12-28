@@ -1231,28 +1231,28 @@ parameters:
 			path: packages/hardware/src/Models/ZabbixDevice.php
 
 		-
-			message: '#^Method App\\Observers\\HardwareAuditObserver\:\:getChangedFields\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method HDashboard\\Hardware\\Observers\\HardwareAuditObserver\:\:getChangedFields\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: app/Observers/HardwareAuditObserver.php
+			path: packages/hardware/src/Observers/HardwareAuditObserver.php
 
 		-
-			message: '#^Method App\\Observers\\HardwareAuditObserver\:\:recordAudit\(\) has parameter \$changes with no value type specified in iterable type array\.$#'
+			message: '#^Method HDashboard\\Hardware\\Observers\\HardwareAuditObserver\:\:recordAudit\(\) has parameter \$changes with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: app/Observers/HardwareAuditObserver.php
+			path: packages/hardware/src/Observers/HardwareAuditObserver.php
 
 		-
-			message: '#^Method App\\Observers\\HardwareAuditObserver\:\:recordBulkAudit\(\) has parameter \$changes with no value type specified in iterable type array\.$#'
+			message: '#^Method HDashboard\\Hardware\\Observers\\HardwareAuditObserver\:\:recordBulkAudit\(\) has parameter \$changes with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: app/Observers/HardwareAuditObserver.php
+			path: packages/hardware/src/Observers/HardwareAuditObserver.php
 
 		-
-			message: '#^Method App\\Observers\\HardwareAuditObserver\:\:recordRollbackAudit\(\) has parameter \$rollbackChanges with no value type specified in iterable type array\.$#'
+			message: '#^Method HDashboard\\Hardware\\Observers\\HardwareAuditObserver\:\:recordRollbackAudit\(\) has parameter \$rollbackChanges with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: app/Observers/HardwareAuditObserver.php
+			path: packages/hardware/src/Observers/HardwareAuditObserver.php
 
 		-
 			message: '#^Method App\\Services\\ActivityLogService\:\:log\(\) has parameter \$newValues with no value type specified in iterable type array\.$#'

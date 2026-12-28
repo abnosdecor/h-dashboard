@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Observers;
+namespace HDashboard\Hardware\Observers;
 
 use App\Support\ExcelCell;
 use HDashboard\Hardware\Models\Hardware;

@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\Person;
-use App\Observers\HardwareAuditObserver;
 use App\Services\AccessService;
 use App\Services\CacheInvalidationServiceInterface;
 use App\Traits\ClampsPageSize;
@@ -9,6 +8,7 @@ use App\Traits\HardwareIndexHelpers;
 use App\Traits\PersianNormalizer;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
+use HDashboard\Hardware\Observers\HardwareAuditObserver;
 use HDashboard\Hardware\Services\HardwareBulkAuditWriter;
 use HDashboard\Hardware\Support\HardwareAuditChange;
 use HDashboard\Hardware\Support\HardwareRules;

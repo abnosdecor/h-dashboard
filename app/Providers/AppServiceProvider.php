@@ -8,7 +8,6 @@ use App\Models\Ticket;
 use App\Models\Todo;
 use App\Models\Unit;
 use App\Models\User;
-use App\Observers\HardwareAuditObserver;
 use App\Services\AccessService;
 use App\Services\CacheInvalidationService;
 use App\Services\CacheInvalidationServiceInterface;
@@ -225,10 +224,6 @@ class AppServiceProvider extends ServiceProvider
         // Help sections live in `config/help.php` and are included directly by
         // `components/help/modal.blade.php`; no `help-content:` alias is
         // registered here (#1535 — one registry, not four).
-
-        // Register Hardware Audit observer for field-level change tracking
-        // (single unified audit source — replaces the old HardwareHistory observer)
-        Hardware::observe(HardwareAuditObserver::class);
 
         // Invalidate report caches on Todo/Ticket changes (Issue #320)
         $invalidate = function (array $namespaces) {

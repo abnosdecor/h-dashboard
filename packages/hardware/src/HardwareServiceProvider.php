@@ -4,6 +4,8 @@ namespace HDashboard\Hardware;
 
 use HDashboard\Core\Modules\ModuleManifest;
 use HDashboard\Core\Modules\ModuleServiceProvider;
+use HDashboard\Hardware\Models\Hardware;
+use HDashboard\Hardware\Observers\HardwareAuditObserver;
 
 /**
  * The hardware/IT module (issue #1693, Phase 1: hardware + maintenance + zabbix).
@@ -35,5 +37,8 @@ class HardwareServiceProvider extends ModuleServiceProvider
         $this->loadModuleViewsFrom(__DIR__.'/../resources/views');
         $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
         $this->loadRoutesFrom(__DIR__.'/../routes/api.php');
+
+        // Field-level change tracking (single unified audit source).
+        Hardware::observe(HardwareAuditObserver::class);
     }
 }
