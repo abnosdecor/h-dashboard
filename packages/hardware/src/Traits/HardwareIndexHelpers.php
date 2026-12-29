@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Traits;
+namespace HDashboard\Hardware\Traits;
 
 use App\Models\User;
 use App\Support\ExcelCell;

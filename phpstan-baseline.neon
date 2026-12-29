@@ -1390,19 +1390,19 @@ parameters:
 			message: '#^Call to function is_array\(\) with array\<string, mixed\> will always evaluate to true\.$#'
 			identifier: function.alreadyNarrowedType
 			count: 1
-			path: app/Traits/HardwareIndexHelpers.php
+			path: packages/hardware/src/Traits/HardwareIndexHelpers.php
 
 		-
 			message: '#^Property HDashboard\\Hardware\\Models\\HardwareAudit\:\:\$changes \(array\<string, mixed\>\) on left side of \?\? is not nullable\.$#'
 			identifier: nullCoalesce.property
 			count: 1
-			path: app/Traits/HardwareIndexHelpers.php
+			path: packages/hardware/src/Traits/HardwareIndexHelpers.php
 
 		-
 			message: '#^Ternary operator condition is always true\.$#'
 			identifier: ternary.alwaysTrue
 			count: 1
-			path: app/Traits/HardwareIndexHelpers.php
+			path: packages/hardware/src/Traits/HardwareIndexHelpers.php
 
 		-
 			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
