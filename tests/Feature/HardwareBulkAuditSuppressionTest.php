@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Api\HardwareController;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Http\Controllers\Api\HardwareController;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace HDashboard\Hardware\Http\Controllers\Api;
 
 use App\Exports\HardwareAuditsExport;
 use App\Http\Controllers\Controller;

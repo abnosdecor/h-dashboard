@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Http\Controllers\Api\HardwareController;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Http\Controllers\Api\HardwareController;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
 use HDashboard\Hardware\Support\HardwareAuditChange;

@@ -1,10 +1,10 @@
 <?php
 
-use App\Http\Controllers\Api\HardwareController;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Models\User;
 use App\Support\ExcelCell;
+use HDashboard\Hardware\Http\Controllers\Api\HardwareController;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
 use HDashboard\Hardware\Observers\HardwareAuditObserver;

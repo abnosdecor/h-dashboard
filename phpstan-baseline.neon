@@ -199,58 +199,58 @@ parameters:
 			path: app/Http/Controllers/Api/GisController.php
 
 		-
-			message: '#^Method App\\Http\\Controllers\\Api\\HardwareAuditController\:\:buildDiffSummary\(\) has parameter \$changes with no value type specified in iterable type array\.$#'
+			message: '#^Method HDashboard\\Hardware\\Http\\Controllers\\Api\\HardwareAuditController\:\:buildDiffSummary\(\) has parameter \$changes with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: app/Http/Controllers/Api/HardwareAuditController.php
+			path: packages/hardware/src/Http/Controllers/Api/HardwareAuditController.php
 
 		-
-			message: '#^Method App\\Http\\Controllers\\Api\\HardwareAuditController\:\:buildDiffSummary\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method HDashboard\\Hardware\\Http\\Controllers\\Api\\HardwareAuditController\:\:buildDiffSummary\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: app/Http/Controllers/Api/HardwareAuditController.php
+			path: packages/hardware/src/Http/Controllers/Api/HardwareAuditController.php
 
 		-
-			message: '#^Method App\\Http\\Controllers\\Api\\HardwareAuditController\:\:export\(\) has no return type specified\.$#'
+			message: '#^Method HDashboard\\Hardware\\Http\\Controllers\\Api\\HardwareAuditController\:\:export\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: app/Http/Controllers/Api/HardwareAuditController.php
+			path: packages/hardware/src/Http/Controllers/Api/HardwareAuditController.php
 
 		-
-			message: '#^Method App\\Http\\Controllers\\Api\\HardwareAuditController\:\:transformAudit\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method HDashboard\\Hardware\\Http\\Controllers\\Api\\HardwareAuditController\:\:transformAudit\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: app/Http/Controllers/Api/HardwareAuditController.php
+			path: packages/hardware/src/Http/Controllers/Api/HardwareAuditController.php
 
 		-
 			message: '#^Ternary operator condition is always true\.$#'
 			identifier: ternary.alwaysTrue
 			count: 1
-			path: app/Http/Controllers/Api/HardwareAuditController.php
+			path: packages/hardware/src/Http/Controllers/Api/HardwareAuditController.php
 
 		-
-			message: '#^Method App\\Http\\Controllers\\Api\\HardwareController\:\:index\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method HDashboard\\Hardware\\Http\\Controllers\\Api\\HardwareController\:\:index\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: app/Http/Controllers/Api/HardwareController.php
+			path: packages/hardware/src/Http/Controllers/Api/HardwareController.php
 
 		-
-			message: '#^Method App\\Http\\Controllers\\Api\\HardwareController\:\:transformHardware\(\) return type has no value type specified in iterable type array\.$#'
+			message: '#^Method HDashboard\\Hardware\\Http\\Controllers\\Api\\HardwareController\:\:transformHardware\(\) return type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: app/Http/Controllers/Api/HardwareController.php
+			path: packages/hardware/src/Http/Controllers/Api/HardwareController.php
 
 		-
 			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\Unit\. Use \-\> instead\.$#'
 			identifier: nullsafe.neverNull
 			count: 1
-			path: app/Http/Controllers/Api/HardwareController.php
+			path: packages/hardware/src/Http/Controllers/Api/HardwareController.php
 
 		-
-			message: '#^Method App\\Http\\Controllers\\Api\\HardwareExportController\:\:export\(\) has no return type specified\.$#'
+			message: '#^Method HDashboard\\Hardware\\Http\\Controllers\\Api\\HardwareExportController\:\:export\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: app/Http/Controllers/Api/HardwareExportController.php
+			path: packages/hardware/src/Http/Controllers/Api/HardwareExportController.php
 
 		-
 			message: '#^Access to an undefined property App\\Models\\Unit\:\:\$has_children\.$#'
@@ -349,10 +349,10 @@ parameters:
 			path: app/Http/Controllers/Api/TodoController.php
 
 		-
-			message: '#^Method App\\Http\\Controllers\\Api\\TrafficController\:\:index\(\) has no return type specified\.$#'
+			message: '#^Method HDashboard\\Hardware\\Http\\Controllers\\Api\\TrafficController\:\:index\(\) has no return type specified\.$#'
 			identifier: missingType.return
 			count: 1
-			path: app/Http/Controllers/Api/TrafficController.php
+			path: packages/hardware/src/Http/Controllers/Api/TrafficController.php
 
 		-
 			message: '#^Method App\\Http\\Controllers\\Api\\UnitController\:\:index\(\) return type has no value type specified in iterable type array\.$#'

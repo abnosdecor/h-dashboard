@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Api\HardwareExportController;
+use HDashboard\Hardware\Http\Controllers\Api\HardwareExportController;
 use Illuminate\Support\Facades\Route;
 
 // Moved from routes/web.php (issue #1693, Phase 1 step 3). Same stacks as the

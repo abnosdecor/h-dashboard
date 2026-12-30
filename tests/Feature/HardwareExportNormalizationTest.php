@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Http\Controllers\Api\HardwareExportController;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Models\User;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Http\Controllers\Api\HardwareExportController;
 use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -154,7 +154,7 @@ class HardwareExportNormalizationTest extends TestCase
     #[Test]
     public function export_controller_delegates_filtering_to_hardware_filters(): void
     {
-        $src = file_get_contents(base_path('app/Http/Controllers/Api/HardwareExportController.php'));
+        $src = file_get_contents(base_path('packages/hardware/src/Http/Controllers/Api/HardwareExportController.php'));
 
         // Issue #1050: the export no longer re-implements the filters (and their
         // Persian normalization); it only hands the raw request values to the

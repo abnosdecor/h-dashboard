@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
-use App\Http\Controllers\Api\HardwareAuditController;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Models\User;
+use HDashboard\Hardware\Http\Controllers\Api\HardwareAuditController;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;

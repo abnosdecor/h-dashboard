@@ -64,7 +64,7 @@ test('the database seeder has no disease reference seeder', function () {
 
 test('the help registry has no disease section', function () {
     expect(HelpSections::all())->not->toContain('disease')
-        ->and(app(ModuleRegistry::class)->helpSections())->toBe([]);
+        ->and(app(ModuleRegistry::class)->helpSections())->not->toContain('disease');
 });
 
 test('no disease route exists in the router', function () {

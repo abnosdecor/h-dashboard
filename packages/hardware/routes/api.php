@@ -1,9 +1,9 @@
 <?php
 
-use App\Http\Controllers\Api\HardwareAuditController;
-use App\Http\Controllers\Api\HardwareController;
-use App\Http\Controllers\Api\MultiLatestValueController;
-use App\Http\Controllers\Api\TrafficController;
+use HDashboard\Hardware\Http\Controllers\Api\HardwareAuditController;
+use HDashboard\Hardware\Http\Controllers\Api\HardwareController;
+use HDashboard\Hardware\Http\Controllers\Api\MultiLatestValueController;
+use HDashboard\Hardware\Http\Controllers\Api\TrafficController;
 use Illuminate\Support\Facades\Route;
 
 // Moved from routes/api.php (issue #1693, Phase 1 step 3). Same stack as the

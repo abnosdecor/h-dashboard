@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace HDashboard\Hardware\Http\Controllers\Api;
 
 use App\Exports\HardwareExport;
 use App\Http\Requests\UnitScopedRequest;

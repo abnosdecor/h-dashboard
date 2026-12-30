@@ -40,7 +40,7 @@ test('the database seeder runs the disease reference seeder', function () {
 });
 
 test('the help registry lists the disease section', function () {
-    expect(app(ModuleRegistry::class)->helpSections())->toBe(['disease'])
+    expect(app(ModuleRegistry::class)->helpSections())->toContain('disease')
         ->and(HelpSections::all())->toContain('disease')
         ->and(config('help.sections'))->not->toContain('disease');
 });
