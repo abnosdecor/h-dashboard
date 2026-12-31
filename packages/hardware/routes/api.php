@@ -1,5 +1,6 @@
 <?php
 
+use HDashboard\Hardware\Http\Controllers\Api\GisHardwareController;
 use HDashboard\Hardware\Http\Controllers\Api\HardwareAuditController;
 use HDashboard\Hardware\Http\Controllers\Api\HardwareController;
 use HDashboard\Hardware\Http\Controllers\Api\MultiLatestValueController;
@@ -7,9 +8,15 @@ use HDashboard\Hardware\Http\Controllers\Api\TrafficController;
 use Illuminate\Support\Facades\Route;
 
 // Moved from routes/api.php (issue #1693, Phase 1 step 3). Same stack as the
-// app's protected API group: api + sanctum + throttle. (`GET /api/gis/hardware`
-// stays in core's GisController until the PHP move.)
+// app's protected API group: api + sanctum + throttle.
 Route::prefix('api')->middleware(['api', 'auth:sanctum', 'throttle:api-user'])->group(function () {
+    // GIS hardware layer (#690, #1743): gis:read + map|bw + manage_hardware.
+    Route::prefix('gis')->middleware(['ability:gis:read', 'role_or_permission:map|bw'])->group(function () {
+        Route::get('/hardware', [GisHardwareController::class, 'index'])
+            ->middleware('role_or_permission:manage_hardware')
+            ->name('api.gis.hardware');
+    });
+
     // Zabbix / Traffic API routes — ability:traffic:read (Issue #690)
     Route::middleware(['ability:traffic:read', 'role_or_permission:map|bw'])->group(function () {
         Route::get('/zabbix/traffic', [TrafficController::class, 'index']);

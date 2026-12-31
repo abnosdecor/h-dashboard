@@ -211,7 +211,7 @@ class ScopeCacheKeyStabilityTest extends TestCase
     }
 
     /**
-     * `GisController::gisCacheKey()` is the documented exception: it hashes
+     * `GisController::gisCacheKey()` (now the shared `SharesGisQueryHelpers` trait) is the documented exception: it hashes
      * with `strval` + `SORT_STRING`, and migrating it would change the GIS
      * cache keys. No OTHER controller may roll its own scope hash.
      */
@@ -220,7 +220,7 @@ class ScopeCacheKeyStabilityTest extends TestCase
         $offenders = [];
 
         foreach (File::allFiles(base_path('app/Http/Controllers/Api')) as $file) {
-            if ($file->getExtension() !== 'php' || $file->getFilename() === 'GisController.php') {
+            if ($file->getExtension() !== 'php' || in_array($file->getFilename(), ['GisController.php', 'SharesGisQueryHelpers.php'], true)) {
                 continue;
             }
 

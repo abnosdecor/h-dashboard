@@ -240,11 +240,8 @@ Route::middleware(['auth:sanctum', 'throttle:api-user'])->group(function () {
 
         // #1743: the two DATA endpoints carry the same permission the app
         // already enforces for the identical data everywhere else
-        // (`/api/hardware` and `/api/tickets`). Nested middleware is AND, so
+        // (`/api/hardware` and `/api/tickets`; the hardware one now lives in packages/hardware). Nested middleware is AND, so
         // `gis:read` + `map|bw` still apply on top.
-        Route::get('/hardware', [GisController::class, 'hardware'])
-            ->middleware('role_or_permission:manage_hardware')
-            ->name('api.gis.hardware');
         Route::get('/tickets', [GisController::class, 'tickets'])
             ->middleware('role_or_permission:view_assigned_tickets|view_all_tickets')
             ->name('api.gis.tickets');
