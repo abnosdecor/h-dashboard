@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Exports;
+namespace HDashboard\Hardware\Exports;
 
 use App\Exports\Concerns\FormatsJalaliDates;
 use App\Support\ExcelCell;

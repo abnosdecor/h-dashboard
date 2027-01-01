@@ -2,13 +2,13 @@
 
 namespace HDashboard\Hardware\Http\Controllers\Api;
 
-use App\Exports\HardwareAuditsExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UnitScopedRequest;
 use App\Models\Person;
 use App\Rules\PerPage;
 use App\Support\ExcelCell;
 use Carbon\Carbon;
+use HDashboard\Hardware\Exports\HardwareAuditsExport;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
 use HDashboard\Hardware\Observers\HardwareAuditObserver;

@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Exports\HardwareExport;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Models\User;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Exports\HardwareExport;
 use HDashboard\Hardware\Http\Controllers\Api\HardwareExportController;
 use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;

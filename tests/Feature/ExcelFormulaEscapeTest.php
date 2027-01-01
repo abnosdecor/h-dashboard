@@ -2,14 +2,14 @@
 
 namespace Tests\Feature;
 
-use App\Exports\HardwareAuditsExport;
-use App\Exports\HardwareExport;
 use App\Exports\PersonsExport;
 use App\Exports\UnitsExport;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Support\ExcelCell;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Exports\HardwareAuditsExport;
+use HDashboard\Hardware\Exports\HardwareExport;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;

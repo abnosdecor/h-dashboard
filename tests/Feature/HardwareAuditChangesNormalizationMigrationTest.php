@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Exports\HardwareAuditsExport;
+use HDashboard\Hardware\Exports\HardwareAuditsExport;
 use HDashboard\Hardware\Models\HardwareAudit;
 use HDashboard\Hardware\Support\HardwareAuditChange;
 use Illuminate\Database\Migrations\Migration;

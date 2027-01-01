@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Exports;
+namespace HDashboard\Hardware\Exports;
 
 use App\Support\ExcelCell;
 use HDashboard\Hardware\Support\HardwareAuditChange;

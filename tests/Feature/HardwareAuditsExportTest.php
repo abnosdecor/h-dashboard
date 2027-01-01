@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Exports\HardwareAuditsExport;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Exports\HardwareAuditsExport;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;

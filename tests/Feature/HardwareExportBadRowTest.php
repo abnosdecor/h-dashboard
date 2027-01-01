@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Exports\HardwareExport;
+use HDashboard\Hardware\Exports\HardwareExport;
 use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;

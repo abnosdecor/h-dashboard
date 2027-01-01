@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Exports\HardwareExport;
 use App\Imports\HardwareImport;
 use App\Models\Estekhdam;
 use App\Models\Person;
@@ -10,6 +9,7 @@ use App\Models\Radif;
 use App\Models\Semat;
 use App\Models\Tahsil;
 use App\Models\Unit;
+use HDashboard\Hardware\Exports\HardwareExport;
 use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Maatwebsite\Excel\Facades\Excel;
