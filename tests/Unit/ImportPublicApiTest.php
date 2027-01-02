@@ -2,8 +2,8 @@
 
 namespace Tests\Unit;
 
-use App\Imports\HardwareImport;
 use App\Imports\PersonImport;
+use HDashboard\Hardware\Imports\HardwareImport;
 use Maatwebsite\Excel\Concerns\ToCollection;
 use Maatwebsite\Excel\Concerns\WithCustomCsvSettings;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;

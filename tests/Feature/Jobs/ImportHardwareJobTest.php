@@ -2,11 +2,11 @@
 
 namespace Tests\Feature\Jobs;
 
-use App\Jobs\ImportHardwareJob;
 use App\Models\Person;
 use App\Models\Unit;
 use App\Support\ImportStatus;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Jobs\ImportHardwareJob;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Contracts\Queue\ShouldQueue;

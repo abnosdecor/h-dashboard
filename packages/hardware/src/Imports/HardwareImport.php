@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Imports;
+namespace HDashboard\Hardware\Imports;
 
 use App\Exports\Concerns\FormatsJalaliDates;
+use App\Imports\AbstractImportPipeline;
 use App\Models\Person;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Services\HardwareBulkAuditWriter;

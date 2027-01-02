@@ -1,20 +1,21 @@
 <?php
-use App\Imports\HardwareImport;
-use App\Jobs\ImportHardwareJob;
 use App\Services\AccessService;
 use App\Support\ImportStatus;
 use App\Traits\PersianNormalizer;
+use HDashboard\Hardware\Imports\HardwareImport;
+use HDashboard\Hardware\Jobs\ImportHardwareJob;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Maatwebsite\Excel\Facades\Excel;
 use Mary\Traits\Toast;
+
 return new class extends Component
 {
+    use \Livewire\WithPagination;
     use PersianNormalizer;
     use Toast;
     use WithFileUploads;
-    use \Livewire\WithPagination;
 
     /**
      * Issue #1168: the parsed preview is O(rows) and lives in

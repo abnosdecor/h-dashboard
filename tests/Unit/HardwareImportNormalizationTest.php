@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use App\Imports\HardwareImport;
+use HDashboard\Hardware\Imports\HardwareImport;
 use ReflectionClass;
 use ReflectionMethod;
 use Tests\TestCase;

@@ -409,22 +409,22 @@ parameters:
 			path: app/Imports/AbstractImportPipeline.php
 
 		-
-			message: '#^Method App\\Imports\\HardwareImport\:\:parseBoolean\(\) has parameter \$value with no type specified\.$#'
+			message: '#^Method HDashboard\\Hardware\\Imports\\HardwareImport\:\:parseBoolean\(\) has parameter \$value with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
-			path: app/Imports/HardwareImport.php
+			path: packages/hardware/src/Imports/HardwareImport.php
 
 		-
-			message: '#^Method App\\Imports\\HardwareImport\:\:parseDate\(\) has parameter \$value with no type specified\.$#'
+			message: '#^Method HDashboard\\Hardware\\Imports\\HardwareImport\:\:parseDate\(\) has parameter \$value with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1
-			path: app/Imports/HardwareImport.php
+			path: packages/hardware/src/Imports/HardwareImport.php
 
 		-
-			message: '#^Property App\\Imports\\HardwareImport\:\:\$existingPersons type has no value type specified in iterable type array\.$#'
+			message: '#^Property HDashboard\\Hardware\\Imports\\HardwareImport\:\:\$existingPersons type has no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
-			path: app/Imports/HardwareImport.php
+			path: packages/hardware/src/Imports/HardwareImport.php
 
 		-
 			message: '#^Method App\\Imports\\PersonImport\:\:validateRelatedModels\(\) has parameter \$data with no value type specified in iterable type array\.$#'

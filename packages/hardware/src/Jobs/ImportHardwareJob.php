@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Jobs;
+namespace HDashboard\Hardware\Jobs;
 
-use App\Imports\HardwareImport;
 use App\Jobs\Concerns\RevalidatesImportActor;
+use HDashboard\Hardware\Imports\HardwareImport;
 use App\Support\ImportStatus;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;

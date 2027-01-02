@@ -2,8 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Imports\HardwareImport;
-use App\Jobs\ImportHardwareJob;
 use App\Jobs\ImportPersonsJob;
 use App\Models\Estekhdam;
 use App\Models\Person;
@@ -15,6 +13,8 @@ use App\Models\User;
 use App\Support\ImportPreviewStore;
 use App\Support\ImportStatus;
 use Database\Seeders\PermissionSeeder;
+use HDashboard\Hardware\Imports\HardwareImport;
+use HDashboard\Hardware\Jobs\ImportHardwareJob;
 use HDashboard\Hardware\Models\Hardware;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;

@@ -2,13 +2,13 @@
 
 namespace Tests\Feature\HardwareImport;
 
-use App\Imports\HardwareImport;
 use App\Models\Estekhdam;
 use App\Models\Person;
 use App\Models\Radif;
 use App\Models\Semat;
 use App\Models\Tahsil;
 use App\Models\Unit;
+use HDashboard\Hardware\Imports\HardwareImport;
 use HDashboard\Hardware\Models\Hardware;
 use HDashboard\Hardware\Models\HardwareAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
